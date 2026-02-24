@@ -1,0 +1,25 @@
+scheme,db_size_gb,preprocessing_time_s,source_type,notes
+MulPIR,0.0755,0.391,notes,ServerExpand time from MulPIR Table 3 notes; DB size 0.0755
+NPIR,1.0,13.32,update_time,Database setup cost from benchmarks.csv update_time; DB size 1
+NPIR,1.0,13.35,update_time,Database setup cost from benchmarks.csv update_time; DB size 1
+NPIR,4.0,52.47,update_time,Database setup cost from benchmarks.csv update_time; DB size 4
+NPIR,8.0,111.06,update_time,Database setup cost from benchmarks.csv update_time; DB size 8
+NPIR,8.0,106.51,update_time,Database setup cost from benchmarks.csv update_time; DB size 8
+NPIR,16.0,222.79,update_time,Database setup cost from benchmarks.csv update_time; DB size 16
+NPIR,32.0,437.69,update_time,Database setup cost from benchmarks.csv update_time; DB size 32
+OnionPIR,0.002,10.6,offline_variant,Stateful-offline preprocessing cost; DB size ~0.002
+OnionPIR,0.008,23.2,offline_variant,Stateful-offline preprocessing cost; DB size ~0.008
+OnionPIR,0.03,25.0,offline_variant,Stateful-offline preprocessing cost; DB size ~0.03
+OnionPIR,0.5,87.1,offline_variant,Stateful-offline preprocessing cost; DB size ~0.5
+Respire,0.25,16.8,update_time,Full rebuild cost from benchmarks.csv update_time; DB size 0.25
+Respire,8.0,569.0,update_time,Full rebuild cost from benchmarks.csv update_time; DB size 8.0
+SealPIR,0.0177,0.23,notes,SETUP time from SealPIR Figure 9 notes; DB size 0.0177
+SealPIR,0.0669,1.04,notes,SETUP time from SealPIR Figure 9 notes; DB size 0.0669
+SealPIR,0.2681,4.26,notes,SETUP time from SealPIR Figure 9 notes; DB size 0.2681
+VIA,1.0,1.06,update_time,Offline computation (rebuild cost) from benchmarks.csv update_time; DB size 1.0
+VIA,4.0,4.195,update_time,Offline computation (rebuild cost) from benchmarks.csv update_time; DB size 4.0
+VIA,32.0,33.34,update_time,Offline computation (rebuild cost) from benchmarks.csv update_time; DB size 32.0
+YPIR,1.0,26.0,approximated_preprocessing,Preprocessing time derived from Prep. Throughput column (approximated=True); DB size 1.0
+YPIR,8.0,174.0,approximated_preprocessing,Preprocessing time derived from Prep. Throughput column (approximated=True); DB size 8.0
+YPIR,32.0,667.0,approximated_preprocessing,Preprocessing time derived from Prep. Throughput column (approximated=True); DB size 32.0
+iSimplePIR,1.0,1.7,incremental_update_time,"Incremental offline computation (1% update of 1 GB DB, entry-level-row); update_time from benchmarks.csv; DB size 1.0"

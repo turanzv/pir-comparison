@@ -1,0 +1,23 @@
+scheme,entry_size_bytes,entry_size_label,query_bytes,response_bytes,rate,db_size_gb,notes
+SealPIR,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+SealPIR,256,256B,62873.6,314368.0,1473.6,0.2813,ServerRespond=3520ms; ServerExpand=294ms; ClientQuery=19ms; Upload=61.4KB; Download=307KB
+Spiral,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+Spiral,256,256B,14336.0,21504.0,140.0,0.268,Static setting
+OnionPIR,32,32B,65536.0,131072.0,6144.0,~0.5,Stateless variant; TotalComputation (QueryUnpack 5.5s + DotProducts 6410.7s)
+OnionPIR,256,256B,N/A,N/A,N/A,N/A,No data for this entry size
+MulPIR,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+MulPIR,256,256B,14336.0,21504.0,140.0,0.00144,Private file download (1MB DB - 5000 x 288B); server_time=S.Respond; #chunks=1
+Respire,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+Respire,256,256B,7884.8,2048.0,38.8,1.0,Single-query; preprocessing time not reported for 1 GB
+OnionPIRv2,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+OnionPIRv2,256,256B,N/A,N/A,N/A,N/A,No data for this entry size
+Pirouette,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+Pirouette,256,256B,36.0,2048.0,8.140625,0.977,Database 1GB (2^22 × 256B); single-threaded
+NPIR,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+NPIR,256,256B,N/A,N/A,N/A,N/A,No data for this entry size
+YPIR,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+YPIR,256,256B,N/A,N/A,N/A,N/A,No data for this entry size
+VIA,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+VIA,256,256B,N/A,N/A,N/A,N/A,No data for this entry size
+iSimplePIR,32,32B,N/A,N/A,N/A,N/A,No data for this entry size
+iSimplePIR,256,256B,N/A,N/A,N/A,N/A,No data for this entry size

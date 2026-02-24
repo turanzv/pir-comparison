@@ -1,0 +1,88 @@
+# Respire Construction Features
+# Source: "Respire: High-Rate PIR for Databases with Small Records" (2024-1165.pdf)
+
+scheme: Respire
+full_name: "High-Rate PIR for Databases with Small Records"
+authors: "Alexander Burton, Samir Jordan Menon, David J. Wu"
+year: 2024
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "Respire, Title and Introduction, p.1"
+
+  preprocessing:
+    silent: false
+    offline_communication: "client uploads reusable public parameters (query key)"
+    offline_upload_size: "3.9 MB - 11.3 MB depending on database size"
+    preprocessing_required: true
+    preprocessing_type: "client-side key upload + server-side database packing"
+    provenance: "Respire, Abstract and Table 1, p.1 and p.18"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "Respire, Section 2, p.5"
+
+  batch_query_support:
+    single_client: true
+    batch_support: true
+    batch_description: "Composed with probabilistic batch codes; efficient for small batch sizes"
+    provenance: "Respire, Section 1.1 and 3.2, p.2"
+
+  database_model:
+    representation: "hypercube with 1+ν2+ν3 dimensions"
+    record_packing: "multiple records packed into single RLWE encoding using subring embedding"
+    provenance: "Respire, Section 3.1, p.11"
+
+  technique:
+    base_scheme: "Spiral (with query/response compression)"
+    key_innovation: "Query compression and response packing using ring switching and subrings"
+    description: "Leverages small subrings for better query/response compression; applies dimension reduction to reduce communication"
+    provenance: "Respire, Abstract and Section 1.1, p.1-2"
+
+  record_size_support:
+    small_records: true
+    small_records_description: "Optimized for databases with small records (e.g., 256-byte records)"
+    large_records: false
+    provenance: "Respire, Title and Abstract, p.1"
+
+  compression_techniques:
+    query_compression:
+      technique: "Subring embedding with dimension reduction"
+      reduction_factor: "3.9× compared to Spiral"
+      provenance: "Respire, Section 1.1 and Table 1, p.2 and p.18"
+
+    response_compression:
+      technique: "Ring switching with modulus reduction and dimension reduction"
+      reduction_factor: "10× compared to Spiral"
+      provenance: "Respire, Section 1.1 and Table 1, p.2 and p.18"
+
+performance_characteristics:
+  throughput:
+    value: "200-400 MB/s"
+    concrete: "393 MB/s for 8 GB database (256-byte records)"
+    provenance: "Respire, Abstract and Table 1, p.1 and p.18"
+
+  throughput_comparison:
+    vs_spiral: "26% slower (1.3× increase in processing time)"
+    vs_simplepir: "27-50× slower"
+    vs_number_theoretic: "over 1000× faster than Gentry-Ramzan"
+    provenance: "Respire, Section 4.2, p.19"
+
+  communication_characteristics:
+    vs_spiral: "4.5× smaller total communication (8 GB database)"
+    vs_simplepir: "over 40× smaller total communication (8 GB database)"
+    vs_lattice_based: "comparable to number-theoretic schemes in communication overhead"
+    provenance: "Respire, Section 4.2, p.18-19"
+
+  preprocessing_cost:
+    scaling: "Linear with database size"
+    concrete: "16.8s for 256 MB database, 569s for 8 GB database"
+    description: "Packs database records into ring elements and applies NTT transformation"
+    provenance: "Respire, Section 4.2, p.19"
+
+  client_computation:
+    setup_time: "max 80 ms"
+    query_generation: "max 148 ms"
+    response_decoding: "max 7 ms"
+    provenance: "Respire, Section 4.2, p.19"

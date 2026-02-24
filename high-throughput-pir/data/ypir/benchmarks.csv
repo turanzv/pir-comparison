@@ -1,0 +1,22 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,prep_throughput_mb_s_per_core,source,table_figure,page,approximated,cpu,ram,notes
+SimplePIR,reference impl,1,2^33,1-bit,120 KB,120 KB,121 MB,74 ms,13.6,3.7,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+SimplePIR,reference impl,8,2^36,1-bit,362 KB,362 KB,362 MB,708 ms,11.3,3.1,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+SimplePIR,reference impl,32,2^38,1-bit,724 KB,724 KB,724 MB,3.08 s,10.4,3.3,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+SimplePIR,optimized (SimplePIR*),1,2^33,1-bit,128 KB,112 KB,112 MB,75 ms,13.3,48,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+SimplePIR,optimized (SimplePIR*),8,2^36,1-bit,512 KB,224 KB,224 MB,614 ms,13.0,48,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+SimplePIR,optimized (SimplePIR*),32,2^38,1-bit,1.0 MB,448 KB,448 MB,2.56 s,12.5,49,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+DoublePIR,reference impl,1,2^33,1-bit,312 KB,32 KB,16 MB,94 ms,10.6,3.4,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+DoublePIR,reference impl,8,2^36,1-bit,724 KB,32 KB,16 MB,845 ms,9.5,2.9,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+DoublePIR,reference impl,32,2^38,1-bit,1.4 MB,32 KB,16 MB,3.22 s,9.9,3.3,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HHC+23b
+DoublePIR,optimized (DoublePIR*),1,2^33,1-bit,352 KB,12 KB,14 MB,89 ms,11.2,39,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+DoublePIR,optimized (DoublePIR*),8,2^36,1-bit,960 KB,12 KB,14 MB,642 ms,12.5,46,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+DoublePIR,optimized (DoublePIR*),32,2^38,1-bit,1.9 MB,12 KB,14 MB,2.62 s,12.2,48,YPIR,Table 8,41,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Authors' implementation with YPIR parameters
+Tiptoe,base,1,2^33,1-bit,33 MB,2.1 MB,0,2.47 s,,1.6,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HDCZ23b
+Tiptoe,base,8,2^36,1-bit,33 MB,8.6 MB,0,9.75 s,,1.6,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HDCZ23b
+Tiptoe,base,32,2^38,1-bit,34 MB,17 MB,0,21.00 s,,1.4,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from HDCZ23b
+HintlessPIR,base,1,2^33,1-bit,488 KB,1.7 MB,0,743 ms,1.3,4.8,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from LMRS24b
+HintlessPIR,base,8,2^36,1-bit,1.4 MB,1.7 MB,0,1.62 s,4.9,5.2,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from LMRS24b
+HintlessPIR,base,32,2^38,1-bit,2.4 MB,3.2 MB,0,5.00 s,6.4,5.7,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Reference implementation from LMRS24b
+YPIR,base,1,2^33,1-bit,846 KB,12 KB,0,129 ms,7.8,39,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Single-threaded
+YPIR,base,8,2^36,1-bit,1.5 MB,12 KB,0,687 ms,11.6,46,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Single-threaded
+YPIR,base,32,2^38,1-bit,2.5 MB,12 KB,0,2.64 s,12.1,48,YPIR,Table 2,20,False,Intel Xeon Platinum 8375C @ 2.9 GHz,512 GB,Single-threaded

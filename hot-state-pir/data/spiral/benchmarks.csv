@@ -1,0 +1,16 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+Spiral,base,0.268,2^20,256B,14 KB,21 KB,0,1.69 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Static setting
+Spiral,base,7.9,2^18,30 KB,66 KB,74 KB,0,24.46 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Static setting
+Spiral,base,1.6,2^14,100 KB,14 KB,242 KB,0,4.92 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Static setting
+SpiralStream,streaming,0.268,2^20,256B,344 KB,3 MB,0,0.85 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming setting - query reused across databases
+SpiralStream,streaming,7.9,2^18,30 KB,15 MB,62 KB,0,8.99 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming setting - query reused across databases
+SpiralStream,streaming,1.6,2^14,100 KB,8 MB,208 KB,0,2.38 s,,,,N/A,Spiral,Table 2,29,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming setting - query reused across databases
+SpiralPack,packed,0.268,2^20,256B,14 KB,20 KB,0,1.37 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Packed variant for higher rate
+SpiralPack,packed,7.9,2^18,30 KB,14 KB,96 KB,0,17.69 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Packed variant for higher rate
+SpiralPack,packed,1.6,2^14,100 KB,14 KB,188 KB,0,4.58 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Packed variant for higher rate
+SpiralStreamPack,streaming-packed,0.268,2^20,256B,16 MB,71 KB,0,0.42 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming + packed variant
+SpiralStreamPack,streaming-packed,7.9,2^18,30 KB,24 MB,96 KB,0,5.33 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming + packed variant
+SpiralStreamPack,streaming-packed,1.6,2^14,100 KB,24 MB,150 KB,0,1.21 s,,,,N/A,Spiral,Table 3,30,False,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming + packed variant
+Spiral,base,1e-6,2^12,10 KB,14 KB,14 KB,0,~1.0 s,,,,N/A,Spiral,Table 4,32,True,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming throughput measurement - approximated from figure
+Spiral,base,1e-5,2^16,10 KB,14 KB,14 KB,0,~1.2 s,,,,N/A,Spiral,Table 4,32,True,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming throughput measurement - approximated from figure
+Spiral,base,0.001,2^20,10 KB,14 KB,14 KB,0,~1.8 s,,,,N/A,Spiral,Table 4,32,True,Intel Xeon Platinum 8124M @ 3 GHz,21 GB,Streaming throughput measurement - approximated from figure

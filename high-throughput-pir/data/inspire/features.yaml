@@ -1,0 +1,89 @@
+# InsPIRe Construction Features
+# Source: "InsPIRe: Communication-Efficient PIR with Server-side Preprocessing" (2025-1352-3.pdf)
+
+scheme: InsPIRe
+full_name: "Communication-Efficient PIR with Server-side Preprocessing"
+authors: "Rasoul Akhavan Mahdavi, Sarvar Patel, Joon Young Seo, Kevin Yeo"
+year: 2025
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "InsPIRe, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: true
+    offline_communication: "none"
+    preprocessing_required: true
+    preprocessing_type: "server-side preprocessing only"
+    provenance: "InsPIRe, Abstract, p.1 - 'using only server-side preprocessing (meaning no offline communication)'"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "InsPIRe, Section 2 and 3, p.5-7"
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "InsPIRe, Section 3 (ring packing from LWE to RLWE), p.7"
+    - assumption: "Circular security for key-switching matrices"
+      provenance: "InsPIRe, Theorem 12, p.18"
+
+  batch_query_support:
+    single_client: true
+    multi_client: true
+    description: "Extension to multiple queries discussed in Appendix F.1"
+    provenance: "InsPIRe, Appendix F.1, p.32"
+
+  database_model:
+    representation: "matrix form D ∈ Z_q^(td×N/t)"
+    interpolation_parameter: "t determines first dimension size"
+    provenance: "InsPIRe, Section 6, p.15-17"
+
+  technique:
+    key_innovation: "InspiRING ring packing algorithm (LWE to RLWE with only 2 key-switching matrices)"
+    description: "Novel ring packing using trace function and two Galois generators, requiring only 2 key-switching matrices vs. log(d) matrices in CDKS. Combined with homomorphic polynomial evaluation for second PIR level."
+    provenance: "InsPIRe, Section 1.2 and 3, p.5-12"
+    variants:
+      - name: "InsPIRe0"
+        description: "PIR from ring packing (based on DoublePIR structure, small entries only)"
+        provenance: "InsPIRe, Section 4, p.12"
+      - name: "InsPIRe(2)"
+        description: "PIR from double ring packing (two-level packing)"
+        provenance: "InsPIRe, Section 5, p.12-15"
+      - name: "InsPIRe"
+        description: "PIR from ring packing + homomorphic polynomial evaluation (arbitrary entry sizes)"
+        provenance: "InsPIRe, Section 6, p.15-18"
+
+  record_size_support:
+    small_records: true
+    medium_records: true
+    large_records: true
+    description: "Supports arbitrary entry sizes via standard reductions (bundling for m<d, chunking for m>d)"
+    provenance: "InsPIRe, Section 6.2, p.18"
+
+performance_characteristics:
+  throughput:
+    value: "Up to 25% higher than YPIR, up to 67% higher than HintlessPIR for 32KB entries"
+    provenance: "InsPIRe, Abstract and Table 4, p.1, p.22"
+
+  communication:
+    value: "Up to 50% less query communication than YPIR, 67-93% lower communication than HintlessPIR/YPIR depending on parameters"
+    provenance: "InsPIRe, Abstract and Tables 2-4, p.1, p.20-22"
+
+  key_material:
+    value: "5x smaller cryptographic keys than YPIR, 84% smaller than CDKS packing"
+    provenance: "InsPIRe, Abstract and Table 5, p.1, p.22"
+
+  noise_growth:
+    value: "5 bits less noise growth than CDKS packing (33.4 vs 38.5 bit noise)"
+    provenance: "InsPIRe, Section 7.4, p.22"
+
+  preprocessing_tradeoff:
+    value: "Communication-computation tradeoff via interpolation degree t parameter"
+    provenance: "InsPIRe, Section 7.2, p.20"
+
+  applications:
+    - application: "InterPlanetary File System (IPFS) private queries"
+      benefit: "Up to 51% communication reduction, up to 86% computation reduction vs prior work"
+      provenance: "InsPIRe, Section 8.1 and Table 6, p.23"
+    - application: "Privacy-preserving device enrollment (Chrome OS)"
+      benefit: "<300 KB communication for 40M identifier database in ~800 ms"
+      provenance: "InsPIRe, Section 8.2, p.23"

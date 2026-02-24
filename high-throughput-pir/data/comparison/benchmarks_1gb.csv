@@ -1,0 +1,61 @@
+scheme,variant,db_entry_size,db_num_entries,query_size_kb,response_size_kb,server_time_ms,throughput_mb_s,offline_comm_kb,cpu,source_paper,table_figure,approximated,conversion_applied,notes
+WhisPIR,low-latency 1 GB,,,1000.0,0.0,1000.0,0.0,0.0,Intel i7 @ 2.5 GHz,WhisPIR,Figure 3,true,server_time: 1 s -> 1000.00 ms,Index split into 4 vectors (64 elements each); sub-second latency
+WhisPIR,min-communication 1 GB,,,600.0,0.0,6000.0,0.0,0.0,Intel i7 @ 2.5 GHz,WhisPIR,Figure 1 & 2,true,server_time: 6 s -> 6000.00 ms,log(p)=1; minimum communication point from Figure 2
+WhisPIR,optimized 1 GB,,,800.0,0.0,700.0,0.0,0.0,Intel i7 @ 2.5 GHz,WhisPIR,Figure 1 & 2,true,server_time: 0.7 s -> 700.00 ms,log(p)=8; 16 chunks; balanced communication-computation tradeoff
+DoublePIR,optimized (DoublePIR*),1-bit,2^33,352.0,12.0,89.0,11468.8,14336.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 8,False,"throughput: 11.2 GB/s -> 11468.80 MB/s, offline_hint_size: 14 MB -> 14336.00 KB",Authors' implementation with YPIR parameters
+DoublePIR,reference impl,1-bit,2^33,312.0,32.0,94.0,10854.4,16384.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 2,False,"throughput: 10.6 GB/s -> 10854.40 MB/s, offline_hint_size: 16 MB -> 16384.00 KB",Reference implementation from HHC+23b
+HintlessPIR,,1-bit,2^33,128.0,1748.0,750.0,1370.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,InsPIRe paper baseline; upload keys = 360 KB
+HintlessPIR,base,1-bit,2^33,488.0,1740.8,743.0,1331.2,0.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 2,False,"response_size: 1.7 MB -> 1740.80 KB, throughput: 1.3 GB/s -> 1331.20 MB/s",Reference implementation from LMRS24b
+InsPIRe,1-bit config-1,1-bit,2^33,40.0,52.0,1100.0,930.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 172 KB
+InsPIRe,1-bit config-2,1-bit,2^33,60.0,52.0,670.0,1530.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 191 KB
+InsPIRe,1-bit config-3,1-bit,2^33,109.0,52.0,470.0,2200.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 241 KB
+InsPIRe,1-bit config-4,1-bit,2^33,113.0,52.0,440.0,2310.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 244 KB
+InsPIRe,1-bit config-5,1-bit,2^33,214.0,52.0,360.0,2880.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 345 KB
+InsPIRe,1-bit config-6,1-bit,2^33,215.0,52.0,320.0,3230.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 80 KB; total comm = 347 KB
+InsPIRe(2),1-bit config-1,1-bit,2^33,140.0,12.0,650.0,1580.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 84 KB; total comm = 236 KB
+InsPIRe(2),1-bit config-2,1-bit,2^33,196.0,12.0,400.0,2530.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe(2),1-bit config-3,1-bit,2^33,308.0,12.0,280.0,3670.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 84 KB; total comm = 404 KB
+InsPIRe0,1-bit,1-bit,2^33,384.0,36.0,120.0,8750.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,Single-threaded; upload keys = 84 KB; total comm = 504 KB
+KSPIR,,1-bit,2^33,14.0,224.0,780.0,1310.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,InsPIRe paper baseline; upload keys = 2352 KB
+SimplePIR,optimized (SimplePIR*),1-bit,2^33,128.0,112.0,75.0,13619.2,114688.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 8,False,"throughput: 13.3 GB/s -> 13619.20 MB/s, offline_hint_size: 112 MB -> 114688.00 KB",Authors' implementation with YPIR parameters
+SimplePIR,reference impl,1-bit,2^33,120.0,120.0,74.0,13926.4,123904.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 2,False,"throughput: 13.6 GB/s -> 13926.40 MB/s, offline_hint_size: 121 MB -> 123904.00 KB",Reference implementation from HHC+23b
+SimpleYPIR,,1-bit,2^33,112.0,228.0,600.0,1720.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,InsPIRe paper baseline; upload keys = 462 KB
+Tiptoe,base,1-bit,2^33,33792.0,2150.4,2470.0,1.6,0.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 2,False,"query_size: 33 MB -> 33792.00 KB, response_size: 2.1 MB -> 2150.40 KB, server_time: 2.47 s -> 2470.00 ms",Reference implementation from HDCZ23b
+YPIR,,1-bit,2^33,384.0,12.0,140.0,7420.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 2,False,none,InsPIRe paper baseline; upload keys = 462 KB
+YPIR,base,1-bit,2^33,846.0,12.0,129.0,7987.2,0.0,Intel Xeon Platinum 8375C @ 2.9 GHz,YPIR,Table 2,False,throughput: 7.8 GB/s -> 7987.20 MB/s,Single-threaded
+DoublePIR,single-thread,1B,2^30,398.0,44.0,113.0,9506.0,31744.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 1 & 2,False,offline_hint_size: 31 MB -> 31744.00 KB,Hint must be downloaded once per database update; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+HintlessPIR,four-thread,1B,2^30,453.0,3080.0,232.0,4620.0,0.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 3,False,none,Parallelized on 4 cores; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+HintlessPIR,single-thread,1B,2^30,453.0,3080.0,613.0,1750.0,0.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 1 & 2,False,none,2^30 x 1B database (1.07 GB); HintlessPIR db_size is 1.073 GB not exactly 1 GB
+SimplePIR,four-thread,1B,2^30,131.0,131.0,27.0,40360.0,189440.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 3,False,offline_hint_size: 185 MB -> 189440.00 KB,Parallelized on 4 cores; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+SimplePIR,single-thread,1B,2^30,131.0,131.0,105.0,10268.0,189440.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 1 & 2,False,offline_hint_size: 185 MB -> 189440.00 KB,Hint must be downloaded once per database update; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+Spiral,single-thread,1B,2^30,16.0,21.0,2319.0,463.0,9216.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 1 & 2,False,offline_hint_size: 9 MB (param) -> 9216.00 KB,Parameter size = key materials for RGSW expansion; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+Tiptoe PIR,single-thread,1B,2^30,23552.0,2671.0,1890.0,568.0,0.0,Intel Sapphire Rapids @ 3.0 GHz,HintlessPIR,Table 1 & 2,False,query_size: 23 MB -> 23552.00 KB,From HintlessPIR paper benchmarks; HintlessPIR db_size is 1.073 GB not exactly 1 GB
+SimplePIR,stateless 1 GB,32-byte,,126000.0,0.0,125.0,0.0,0.0,Intel i7 @ 2.5 GHz,WhisPIR,Figure 2 caption,false,server_time: 0.125 s -> 125.00 ms,SimplePIR benchmark on same hardware; includes digest + query
+Spiral,stateless 1 GB,32-byte,,15800.0,0.0,2100.0,0.0,0.0,Intel i7 @ 2.5 GHz,WhisPIR,Figure 2 caption,false,server_time: 2.1 s -> 2100.00 ms,Spiral benchmark on same hardware; includes per-query + reusable state
+HintlessPIR,,64B,2^24,128.0,1748.0,750.0,1370.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,64B config-1,64B,2^24,40.0,52.0,1100.0,930.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 172 KB
+InsPIRe,64B config-2,64B,2^24,60.0,52.0,670.0,1530.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 191 KB
+InsPIRe,64B config-3,64B,2^24,109.0,52.0,470.0,2200.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 241 KB
+InsPIRe,64B config-4,64B,2^24,113.0,52.0,440.0,2310.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 244 KB
+InsPIRe,64B config-5,64B,2^24,214.0,52.0,360.0,2880.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 345 KB
+InsPIRe,64B config-6,64B,2^24,215.0,52.0,320.0,3230.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 80 KB; total comm = 347 KB
+InsPIRe(2),64B config-1,64B,2^24,140.0,12.0,650.0,1580.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 84 KB; total comm = 236 KB
+InsPIRe(2),64B config-2,64B,2^24,196.0,12.0,400.0,2530.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe(2),64B config-3,64B,2^24,308.0,12.0,280.0,3670.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 84 KB; total comm = 404 KB
+InsPIRe(2),64B config-4,64B,2^24,532.0,12.0,210.0,4850.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,Single-threaded; upload keys = 84 KB; total comm = 628 KB
+KSPIR,,64B,2^24,14.0,224.0,780.0,1310.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,InsPIRe paper baseline; upload keys = 2352 KB
+SimpleYPIR,,64B,2^24,112.0,228.0,600.0,1720.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 3,False,none,InsPIRe paper baseline; upload keys = 462 KB
+HintlessPIR,base,256B,2^22,488.0,1751.04,1242.0,825.0,0.0,Intel Xeon Platinum 8488C @ 2.4 GHz,Respire,Table 1,False,"response_size: 1.71 MB -> 1751.04 KB, server_time: 1.242 s -> 1242.00 ms","No offline communication; Respire throughput is total, not per-core"
+Respire,single-query,256B,2^22,7.7,2.0,3480.0,295.0,3993.6,Intel Xeon Platinum 8488C @ 2.4 GHz,Respire,Table 1,False,"server_time: 3.48 s -> 3480.00 ms, offline_upload_size: 3.9 MB -> 3993.60 KB","Record size = 256 bytes; Respire throughput is total, not per-core"
+SimplePIR,reference,256B,2^22,64.0,211.2,93.0,10800.0,216166.4,Intel Xeon Platinum 8488C @ 2.4 GHz,Respire,Table 1,False,"server_time: 0.093 s -> 93.00 ms, offline_download_size: 211.1 MB -> 216166.40 KB","Requires offline hint download; Respire throughput is total, not per-core"
+Spiral,base,256B,2^22,16.0,20.0,2940.0,348.0,7987.2,Intel Xeon Platinum 8488C @ 2.4 GHz,Respire,Table 1,False,"server_time: 2.94 s -> 2940.00 ms, offline_upload_size: 7.8 MB -> 7987.20 KB","Baseline comparison; Respire throughput is total, not per-core"
+YPIR,base,256B,2^22,686.0,120.0,400.0,2500.0,0.0,Intel Xeon Platinum 8488C @ 2.4 GHz,Respire,Table 1,False,server_time: 0.40 s -> 400.00 ms,"No offline communication; Respire throughput is total, not per-core"
+HintlessPIR,,32KB,2^15,128.0,1748.0,750.0,1370.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,32KB config-1,32KB,2^15,91.0,96.0,4270.0,240.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 271 KB
+InsPIRe,32KB config-2,32KB,2^15,98.0,96.0,2210.0,460.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 278 KB
+InsPIRe,32KB config-3,32KB,2^15,112.0,96.0,1170.0,880.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe,32KB config-4,32KB,2^15,140.0,96.0,640.0,1600.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 320 KB
+InsPIRe,32KB config-5,32KB,2^15,196.0,96.0,410.0,2500.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 376 KB
+InsPIRe,32KB config-6,32KB,2^15,308.0,96.0,280.0,3620.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,Single-threaded; upload keys = 84 KB; total comm = 488 KB
+KSPIR,,32KB,2^15,14.0,224.0,780.0,1310.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,InsPIRe paper baseline; upload keys = 2352 KB
+SimpleYPIR,,32KB,2^15,112.0,228.0,600.0,1720.0,0.0,Intel Xeon CPU @ 2.6 GHz,InsPIRe,Table 4,False,none,InsPIRe paper baseline; upload keys = 462 KB

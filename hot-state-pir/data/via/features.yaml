@@ -1,0 +1,98 @@
+# VIA Construction Features
+# Source: "VIA: ..." (2025-2074.pdf)
+# Authors: Chenyang Liu, Xukun Wang, Zhifang Zhang (AMSS, Chinese Academy of Sciences)
+
+scheme: VIA
+full_name: "VIA: Achieving O(log N) Online Communication in Single-Server PIR"
+authors: "Chenyang Liu, Xukun Wang, Zhifang Zhang"
+year: 2025
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "VIA, Title and Abstract, p.1"
+
+  preprocessing:
+    query_independent: false
+    offline_communication: "none (VIA variant) / 14.8 MB fixed (VIA-C variant)"
+    preprocessing_required: true
+    preprocessing_type: "server-side offline computation (database-dependent preprocessing analogous to full-rebuild cost)"
+    provenance: "VIA, Table 1, p.18 - 'Offline Comp.' is server preprocessing time per database; 'Offline Comm.' is client hint download (0 for VIA, 14.8 MB for VIA-C)"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "VIA, Section 1.1, p.2 - DMux-CMux framework based on RLWE"
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "VIA, Section 1.1, p.2 - LWE-to-RLWE conversion used in construction"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    batch_variant: "VIA-B (batch extension, Table 2, page 20)"
+    provenance: "VIA, Table 2, p.20 - VIA-B batch variant benchmarked against Respire"
+
+  database_model:
+    representation: "DMux-CMux framework over RLWE ring elements"
+    record_indexing: "single-bit records (primary benchmarks); 1-byte records in batch variant"
+    provenance: "VIA, Section 3, p.8-11"
+
+  technique:
+    base_scheme: "DMux-CMux framework (RLWE-based)"
+    key_innovation: "O(log N) online communication complexity without offline communication — response size is polylogarithmic in database size"
+    description: "Achieves sublinear online communication via DMux (demultiplexer) and CMux (conditional multiplexer) operations over RLWE. VIA-C variant adds a small fixed offline hint (14.8 MB) to further reduce query size."
+    provenance: "VIA, Abstract and Section 1, p.1-2"
+
+  record_size_support:
+    small_records: true
+    large_records: false
+    provenance: "VIA, Section 4, p.18 - benchmarks at 1-bit entry size"
+
+performance_characteristics:
+  throughput:
+    value: "2.26-3.11 GB/s online computation throughput (VIA without offline)"
+    concrete: "2.26 GB/s at 1 GB, 2.94 GB/s at 4 GB, 3.11 GB/s at 32 GB (VIA no-offline)"
+    provenance: "VIA, Table 1, p.18"
+
+  preprocessing_time:
+    value: "1.06-33.34 s offline computation (VIA no-offline)"
+    concrete: "1.06 s at 1 GB, 4.195 s at 4 GB, 33.34 s at 32 GB"
+    notes: "VIA offline computation at 1 GB (1.06 s) is below the Ethereum 12 s block time threshold — significant finding. This is the server preprocessing (rebuild) cost."
+    provenance: "VIA, Table 1, p.18 - 'Offline Comp.' column, VIA rows"
+
+  communication:
+    query_size_via: "473-675 KB (grows logarithmically with DB size)"
+    response_size_via: "15.5 KB (fixed)"
+    query_size_viac: "0.568-0.659 KB (sub-kilobyte)"
+    response_size_viac: "1.439 KB (fixed)"
+    provenance: "VIA, Table 1, p.18"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Server-side offline computation is database-dependent; any database change requires full recomputation. VIA offline computation time at 1 GB (1.06 s) is below the 12-second Ethereum block time threshold — potentially the most favorable update cost in this analysis."
+  mutation_sensitivity:
+    type: "global"
+    description: "Database modifications require re-running offline computation phase. For VIA at 1 GB: 1.06 s recomputation (LOW tier). For VIA at 4 GB: 4.195 s (LOW tier). For VIA at 32 GB: 33.34 s (MEDIUM tier, above threshold)."
+    provenance: "VIA, Table 1, p.18 - Offline Comp. column interpreted as preprocessing/rebuild cost"
+
+  client_rebuild_action: "none — no client state to rebuild"
+  client_rebuild_description: "VIA (no-offline) variant: client stores 0 bytes offline. After database update, server re-runs offline computation; client can immediately query without re-setup. VIA-C variant: client stores 14.8 MB fixed offline hint; hint is query-parameter-dependent (NOT database content-dependent) so hint does NOT need refresh after database updates."
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes (VIA) / 14.8 MB (VIA-C)"
+    key_material: "no offline hint for VIA; 14.8 MB fixed hint for VIA-C (query-parameter keys)"
+    preprocessing_output: "none stored client-side (VIA); 14.8 MB (VIA-C)"
+    provenance: "VIA, Table 1, p.18 - 'Offline Comm.' column: 0 for VIA, 14.8 MB for VIA-C"
+    notes: "VIA-C hint is fixed at 14.8 MB regardless of database size — same at 1 GB, 4 GB, and 32 GB. This suggests it is query-parameter-dependent rather than database-content-dependent."
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time_via: "1.06 s at 1 GB, 4.195 s at 4 GB, 33.34 s at 32 GB"
+    rebuild_time_viac: "2.09 s at 1 GB, 7.786 s at 4 GB, 67.539 s at 32 GB"
+    update_cost_tier_via_1gb: "LOW (1.06 s < 12 s Ethereum block time)"
+    update_cost_tier_via_4gb: "LOW (4.195 s < 12 s)"
+    update_cost_tier_via_32gb: "MEDIUM (33.34 s > 12 s)"
+    provenance: "VIA, Table 1, p.18 - Offline Comp. column"
+    notes: "VIA at 1 GB is the only scheme in this analysis potentially below the 12-second Ethereum block-time update threshold. This is the primary hot-state relevance of VIA."

@@ -1,0 +1,90 @@
+# Pirouette Construction Features
+# Source: "Pirouette: Query Efficient Single-Server PIR" (2025-680.pdf)
+
+scheme: Pirouette
+full_name: "Pirouette: Query Efficient Single-Server PIR"
+authors: "Jiayi Kang, Leonard Schild"
+year: 2025
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "Pirouette, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: true
+    offline_communication: "1.2 GB for 256 MB database, 1.2 GB for 8 GB database (offline setup)"
+    preprocessing_required: true
+    preprocessing_type: "server-side database encoding with one-time client download of evaluation keys"
+    provenance: "Pirouette, Table 7, p.11 - offline communication column shows setup costs"
+
+  cryptographic_assumptions:
+    - assumption: "FHE (Fully Homomorphic Encryption)"
+      provenance: "Pirouette, Abstract, p.1 - 'based on fully homomorphic encryption (FHE)'"
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "Pirouette, Section 2.3 and 2.4, p.4-5 - uses LWE and RLWE ciphertexts"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "Pirouette, Section 2.4, p.5 - uses RLWE for efficiency"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    description: "Single-query optimization focus; paper mentions parallelization for Phase 0 but not cross-client batching"
+    provenance: "Pirouette, Section 5.2 and Table 7, p.10-11 - benchmarks are single-query"
+
+  database_model:
+    representation: "hypercube structure with polynomial rings"
+    record_indexing: "index idx queries into N = 2^25 records"
+    provenance: "Pirouette, Section 1.1, p.2 - 'database adopts polynomial rings in a hypercube structure'"
+
+  technique:
+    base_scheme: "Respire (T-Respire transciphering approach)"
+    key_innovation: "v1-bit RLWE selector for efficient homomorphic bit decomposition"
+    description: "Reduces client-to-server communication by extracting LWE inputs from RLWE ciphertext using novel v-bit selector construction"
+    provenance: "Pirouette, Abstract and Section 1.1, p.1-2"
+
+  record_size_support:
+    small_records: true
+    large_records: false
+    size_range: "256 B entries tested (2^25 × 256 B = 8 GB database)"
+    provenance: "Pirouette, Table 7, p.11 - 2^25 × 256 B database size"
+
+performance_characteristics:
+  query_size:
+    value: "36 B for N = 2^25 records"
+    improvement: "9.3× smaller than T-Respire, 420× smaller than Respire"
+    provenance: "Pirouette, Abstract, p.1 and Table 7, p.11"
+
+  throughput:
+    value: "137 MB/s for 8 GB database (single-core)"
+    comparison: "2× slower than Respire, 8.1× faster than T-Respire"
+    provenance: "Pirouette, Table 7, p.11 - 8 GB throughput row"
+
+  computation_time:
+    value: "60 s for 8 GB database (single-core)"
+    comparison: "slower than Respire (30 s) and T-Respire (486 s) for same database"
+    provenance: "Pirouette, Table 7, p.11"
+
+update_support:
+  supported: true
+  update_type: "full-rebuild"
+  cost_model: "Full database rebuild via server-side re-encoding; preprocessing is database-dependent. Rebuild time not explicitly benchmarked but server computation at 60s/8GB suggests substantial rebuild cost."
+  mutation_sensitivity:
+    type: "global"
+    description: "Hypercube polynomial packing encodes database content into ring structure — any record change requires full re-encoding. Paper does not discuss incremental updates."
+    provenance: "Pirouette, entire paper - no sections on database updates"
+  client_rebuild_action: "unknown"
+  client_rebuild_description: "1.2 GB evaluation keys may or may not need re-download after DB rebuild — paper is ambiguous on whether keys encode database content or only circuit topology"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "32 B secret key (LWE secret key s)"
+    preprocessing_output: "evaluation keys downloaded once during offline setup (1.2 GB), but query itself has no per-query client state"
+    provenance: "Pirouette, Table 7, p.11 - 'Offline Comm.' shows 1.2 GB; Section 4.1, p.7 - LWE secret key"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "likely required for any database change (not explicitly stated)"
+    rebuild_time: "preprocessing time not explicitly benchmarked; offline setup time includes evaluation key generation"
+    provenance: "Pirouette, Table 6, p.10 - storage requirements for setup"

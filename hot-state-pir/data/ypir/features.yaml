@@ -1,0 +1,94 @@
+# YPIR Construction Features
+# Source: "YPIR: Using Rust to Eliminate Side Channels for PIR" (2024-270-2.pdf)
+# Authors: Samir Jordan Menon, David J. Wu (same as Spiral)
+
+scheme: YPIR
+full_name: "YPIR: Using Rust to Eliminate Side Channels for PIR"
+authors: "Samir Jordan Menon, David J. Wu"
+year: 2024
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "YPIR, Abstract and Section 1, p.1"
+
+  preprocessing:
+    query_independent: true
+    offline_communication: "none (silent preprocessing)"
+    preprocessing_required: true
+    preprocessing_type: "server-side silent preprocessing (database-dependent hint precomputation)"
+    provenance: "YPIR, Section 4.1 and Table 2, p.17,20 - 'Prep. Throughput' column indicates server-side preprocessing is required per database; no offline hint sent to client"
+
+  cryptographic_assumptions:
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "YPIR, Section 2, p.4 - SimplePIR subprotocol based on LWE"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "YPIR, Section 3, p.7 - LWE-to-RLWE packing transformation"
+
+  batch_query_support:
+    single_client: false
+    cross_client: true
+    cross_client_description: "Cross-client batching at 1.3x effective throughput improvement at batch size 4 (amortizes LWE-to-RLWE packing)"
+    provenance: "YPIR, Section 4.3, p.18 - cross-client batching discussed with throughput improvement"
+
+  database_model:
+    representation: "Database of N records; folded hypercube structure inherited from SimplePIR"
+    record_indexing: "single-bit records (primary benchmarks); large records via YPIR+SP variant"
+    provenance: "YPIR, Section 4.4, p.19 - focuses on single-bit record retrieval for SCT auditing"
+
+  technique:
+    base_scheme: "SimplePIR / DoublePIR"
+    key_innovation: "Silent preprocessing — server precomputes query-independent hint without any offline communication to client; LWE-to-RLWE packing for improved response rate"
+    description: "Eliminates offline hint download by computing database-dependent hint server-side. Client-specific query parameters (846 KB at 1 GB) transmitted at query time. LWE-to-RLWE packing reduces response size to 12 KB."
+    provenance: "YPIR, Abstract and Section 1.1, p.1-2"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    large_records_variant: "YPIR+SP (YPIR with single-point function) for 32-64 KB records"
+    provenance: "YPIR, Section 4, p.19 and Table 7"
+
+performance_characteristics:
+  throughput:
+    value: "7.8-12.1 GB/s server throughput (increases with DB size)"
+    concrete: "7.8 GB/s for 1 GB DB, 11.6 GB/s for 8 GB DB, 12.1 GB/s for 32 GB DB"
+    provenance: "YPIR, Table 2, p.20"
+
+  preprocessing_throughput:
+    value: "39-48 MB/s preprocessing throughput (increases slightly with DB size)"
+    concrete: "39 MB/s for 1 GB DB, 46 MB/s for 8 GB DB, 48 MB/s for 32 GB DB"
+    provenance: "YPIR, Table 2, p.20 - 'Prep. Throughput' column"
+
+  derived_preprocessing_times:
+    value: "Derived from preprocessing throughput (approximated, not directly stated)"
+    at_1gb: "~26 s (1 GB / 39 MB/s)"
+    at_8gb: "~174 s (8 GB / 46 MB/s)"
+    at_32gb: "~667 s (32 GB / 48 MB/s)"
+    notes: "These are approximated values — flag approximated=True in benchmarks"
+    provenance: "Derived from YPIR, Table 2, p.20 - Prep. Throughput column"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Server-side preprocessing is database-dependent; any database change requires full repreprocessing. Client uploads no offline hint so no client-side rebuild required."
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database modification requires server to rerun silent preprocessing phase (hint recomputation). Client-side state is zero bytes — no client rebuild action required."
+    provenance: "YPIR, Section 4.1, p.17 - server hint precomputation is database-dependent"
+
+  client_rebuild_action: "none — no client state to rebuild"
+  client_rebuild_description: "YPIR has no offline hint download requirement. Client does not store any hint. After database update, server reprocesses; client can immediately query without any re-setup."
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "ephemeral public parameters included in query upload (846 KB for 1 GB DB)"
+    preprocessing_output: "none stored client-side"
+    provenance: "YPIR, Table 2, p.20 - no 'Off. Download' row for YPIR (dash in all columns)"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time: "~26 s for 1 GB DB, ~174 s for 8 GB DB, ~667 s for 32 GB DB (derived from preprocessing throughput — approximated, not directly benchmarked)"
+    provenance: "Derived from YPIR, Table 2, p.20 - Prep. Throughput: 39 MB/s (1 GB), 46 MB/s (8 GB), 48 MB/s (32 GB)"
+    notes: "Update cost tier: MEDIUM (26 s > 12 s Ethereum block time threshold at 1 GB). Hot-state sizes (256-512 MB) estimated at ~13-20 s — borderline MEDIUM."

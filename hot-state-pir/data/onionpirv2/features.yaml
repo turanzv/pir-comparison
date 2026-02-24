@@ -1,0 +1,91 @@
+# OnionPIRv2 Construction Features
+# Source: "OnionPIRv2: Efficient Single-Server PIR" (2025-1142.pdf)
+
+scheme: OnionPIRv2
+full_name: "OnionPIRv2: Efficient Single-Server PIR"
+authors: "Yue Chen, Ling Ren"
+year: 2025
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "OnionPIRv2, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: true
+    offline_communication: "0.63 MB (small parameter set) or 2.9 MB (large parameter set) for key material"
+    preprocessing_required: false
+    preprocessing_type: "minimal - key material only, no database-dependent preprocessing"
+    provenance: "OnionPIRv2, Section 4.4, p.12 - 'key material size is 0.63 MB for smaller parameter setting and 2.9 MB'"
+
+  cryptographic_assumptions:
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "OnionPIRv2, Section 2.1, p.2 - uses LWE ciphertexts"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "OnionPIRv2, Section 2.1, p.2 - uses RLWE ciphertexts"
+    - assumption: "BFV (Brakerski-Fan-Vercauteren) FHE"
+      provenance: "OnionPIRv2, Section 2.1, p.2 - 'BFV encryption'"
+    - assumption: "RGSW (Regev-Gentry-Sahai-Waters) FHE"
+      provenance: "OnionPIRv2, Section 2.1, p.2 - 'RGSW encryption'"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    description: "Single-query optimization; external products used for dimension reduction"
+    provenance: "OnionPIRv2, Section 3, p.5 - protocol description shows single-query design"
+
+  database_model:
+    representation: "hypercube of d dimensions"
+    record_indexing: "initial dimension N0 = 512, remaining dimensions size 2"
+    provenance: "OnionPIRv2, Section 3.6, p.10 - 'database is represented as a hypercube of d dimensions'"
+
+  technique:
+    base_scheme: "OnionPIR (2021)"
+    key_innovation: "Combining BFV and RGSW with external products for noise control"
+    description: "BFV for initial dimension (plaintext-ciphertext multiplication), RGSW with external products for remaining dimensions"
+    provenance: "OnionPIRv2, Abstract and Section 3.2, p.1 and p.5"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    size_range: "Tested with ~4-30 KB entries"
+    provenance: "OnionPIRv2, Table 2, p.12 - DB entry sizes"
+
+performance_characteristics:
+  response_overhead:
+    value: "2.5×-3.6×"
+    comparison: "Better than OnionPIRv1 (4.27×), comparable to SpiralPIR (2.56×-2.625×)"
+    provenance: "OnionPIRv2, Abstract and Table 2, p.1 and p.12"
+
+  throughput:
+    value: "1100-1600 MB/s"
+    comparison: "11× improvement over OnionPIRv1 prototype"
+    provenance: "OnionPIRv2, Abstract and Table 2, p.1 and p.12"
+
+  query_size:
+    value: "16-64 KB depending on parameter set"
+    provenance: "OnionPIRv2, Table 2, p.12"
+
+update_support:
+  supported: true
+  update_type: "full-rebuild"
+  cost_model: "Trivial rebuild — preprocessing is DB-independent (key material only, 0.63-2.9 MB). Server can swap database content without re-running any preprocessing. Effective rebuild cost is near-zero for the preprocessing component."
+  mutation_sensitivity:
+    type: "none"
+    description: "Preprocessing generates key material only (no database-dependent computation). Database changes do not invalidate preprocessed state. Server can swap in new database data directly."
+    provenance: "OnionPIRv2, entire paper - no sections on database updates"
+  client_rebuild_action: "none"
+  client_rebuild_description: "0 bytes client-side state; client unaffected by any server-side changes"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "RGSW secret key (0.63-2.9 MB, can be stored on server)"
+    preprocessing_output: "none"
+    provenance: "OnionPIRv2, Section 4.4, p.12"
+
+  full_rebuild_cost:
+    applicable: false
+    rebuild_frequency: "N/A"
+    rebuild_time: "N/A"
+    provenance: "OnionPIRv2, no database-dependent preprocessing"

@@ -1,0 +1,98 @@
+# MulPIR Construction Features
+# Source: "Communication–Computation Trade-offs in PIR" (2019-1483.pdf)
+
+scheme: MulPIR
+full_name: "Communication–Computation Trade-offs in PIR"
+authors: "Asra Ali, Tancrède Lepoint, Sarvar Patel, Mariana Raykova, Phillipp Schoppmann, Karn Seth, Kevin Yeo"
+year: 2019
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "MulPIR, Abstract and Section 1, p.1"
+
+  preprocessing:
+    required: true
+    preprocessing_type: "database-dependent server-side preprocessing"
+    offline_communication: "none"
+    description: "Extends SealPIR with multiplicative homomorphism for better communication-computation trade-offs"
+    provenance: "MulPIR, Section 1.1 and 3, p.2 and p.5-7"
+
+  cryptographic_assumptions:
+    - assumption: "BFV (Brakerski-Fan-Vercauteren) SHE"
+      provenance: "MulPIR, Section 2.2, p.3"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "MulPIR, Section 2.2, p.3"
+    - assumption: "Somewhat Homomorphic Encryption (SHE)"
+      provenance: "MulPIR, Section 3.4, p.7"
+
+  technique:
+    base_scheme: "SealPIR with multiplicative homomorphism"
+    key_innovation: "Using both additive and multiplicative homomorphism to reduce communication"
+    description: "Reduces communication overhead by up to 80% while preserving computation cost"
+    provenance: "MulPIR, Abstract and Section 1.1, p.1-2"
+
+  query_compression:
+    technique: "Oblivious expansion with multiplicative homomorphism"
+    description: "Reduces SealPIR communication by using multiplicative HE in recursion steps"
+    communication_reduction: "80% reduction in upload, up to 80% reduction in download for large entries"
+    provenance: "MulPIR, Abstract and Section 3, p.1 and p.5-7"
+
+  batch_query_support:
+    single_client: false
+    cross_client: true
+    cross_client_description: "Supports multi-query PIR for same client, uses PBC for batching"
+    provenance: "MulPIR, Section 5, p.9"
+
+  database_model:
+    representation: "BFV ciphertexts encoding database elements"
+    record_indexing: "index i ∈ [1,n]"
+    provenance: "MulPIR, Section 2, p.3"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    description: "Supports 288B to 40KB entries efficiently"
+    provenance: "MulPIR, Table 3 and Table 4, p.12"
+
+performance_characteristics:
+  communication_reduction:
+    value: "80% reduction in upload communication vs SealPIR"
+    concrete: "130 KB vs 61.4 KB for 4GB database with 40KB entries"
+    provenance: "MulPIR, Abstract and Table 4, p.1 and p.12"
+
+  computation_cost:
+    value: "similar to SealPIR"
+    context: "enables tunable trade-off between communication and computation"
+    provenance: "MulPIR, Abstract and Section 6, p.1 and p.11-13"
+
+  throughput:
+    value: "comparable to SealPIR for large databases"
+    note: "better communication efficiency enables deployment in bandwidth-constrained scenarios"
+    provenance: "MulPIR, Section 6 and Table 5, p.11-13"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Database-dependent preprocessing must be re-run for any DB change"
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database modification requires full re-preprocessing, same as SealPIR"
+    provenance: "MulPIR, Section 3, p.5 - extends SealPIR which has database-dependent preprocessing"
+
+  client_rebuild_action: "none"
+  client_rebuild_description: "Same as SealPIR — ephemeral keys, no persistent client state"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "SHE secret key (ephemeral per query)"
+    preprocessing_output: "none stored client-side"
+    description: "Client only stores secret key; no offline hints required"
+    provenance: "MulPIR, Section 2 and 3, p.3 and p.5 - client generates query from secret key"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time: "varies by database size (see benchmarks.csv preprocessing columns)"
+    note: "Preprocessing time equals full rebuild time for database updates"

@@ -1,0 +1,7 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+YPIR,base,1.0,,1 bit,846 KB,12 KB,0,129 ms,7.8,,,,YPIR,Table 2,20,False,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Single-bit record retrieval; upload=846KB is query size (c1+c2+pk); download=12KB is response
+YPIR,base,8.0,,1 bit,1.5 MB,12 KB,0,687 ms,11.6,,,,YPIR,Table 2,20,False,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Single-bit record retrieval
+YPIR,base,32.0,,1 bit,2.5 MB,12 KB,0,2.64 s,12.1,,,,YPIR,Table 2,20,False,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Single-bit record retrieval
+YPIR,preprocessing,1.0,,1 bit,,,0,~26 s,0.039,,,,YPIR,Table 2,20,True,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Preprocessing time derived from Prep. Throughput=39 MB/s: 1 GB / 39 MB/s ≈ 26 s; server_throughput column here = preprocessing throughput in GB/s
+YPIR,preprocessing,8.0,,1 bit,,,0,~174 s,0.046,,,,YPIR,Table 2,20,True,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Preprocessing time derived from Prep. Throughput=46 MB/s: 8 GB / 46 MB/s ≈ 174 s
+YPIR,preprocessing,32.0,,1 bit,,,0,~667 s,0.048,,,,YPIR,Table 2,20,True,Amazon EC2 r6i.16xlarge (Intel Xeon Platinum 8375C @ 2.9 GHz),512 GB,Preprocessing time derived from Prep. Throughput=48 MB/s: 32 GB / 48 MB/s ≈ 667 s

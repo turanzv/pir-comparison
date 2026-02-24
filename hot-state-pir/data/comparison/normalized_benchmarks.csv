@@ -1,0 +1,34 @@
+scheme,target_gb,actual_gb,size_mismatch,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_time_s,update_time,source,notes
+SealPIR,0.256,0.2681,False,288B,64 KB,256 KB,0,2.01 s,2.01,,SealPIR,ANSWER time from Figure 9; SETUP=4.26s EXPAND=0.23s ClientQuery=3.37ms
+SealPIR,0.512,0.2813,False,288B,61.4 KB,307 KB,0,3520 ms,3.52,,SealPIR,ServerRespond=3520ms; ServerExpand=294ms; ClientQuery=19ms; Upload=61.4KB; Download=307KB
+SealPIR,1.0,0.2813,True,288B,61.4 KB,307 KB,0,3520 ms,3.52,,SealPIR,ServerRespond=3520ms; ServerExpand=294ms; ClientQuery=19ms; Upload=61.4KB; Download=307KB
+Spiral,0.256,0.268,False,256B,14 KB,21 KB,0,1.69 s,1.69,,Spiral,Static setting
+Spiral,0.512,0.268,False,256B,14 KB,21 KB,0,1.69 s,1.69,,Spiral,Static setting
+Spiral,1.0,1.6,True,100 KB,14 KB,242 KB,0,4.92 s,4.92,,Spiral,Static setting
+OnionPIR,0.256,0.03,True,30B,64 KB,128 KB,0,400.9 s,400.9,,OnionPIR,Stateless variant; TotalComputation (QueryUnpack 4.6s + DotProducts 396.3s)
+OnionPIR,0.512,0.5,False,30B,64 KB,128 KB,0,6416.2 s,6416.2,,OnionPIR,Stateless variant; TotalComputation (QueryUnpack 5.5s + DotProducts 6410.7s)
+OnionPIR,1.0,0.5,False,30B,64 KB,128 KB,0,6416.2 s,6416.2,,OnionPIR,Stateless variant; TotalComputation (QueryUnpack 5.5s + DotProducts 6410.7s)
+MulPIR,0.256,0.00144,True,288B,14 KB,21 KB,0,3910 ms,3.91,,MulPIR,Private file download (1MB DB - 5000 x 288B); server_time=S.Respond; #chunks=1
+MulPIR,0.512,0.00144,True,288B,14 KB,21 KB,0,3910 ms,3.91,,MulPIR,Private file download (1MB DB - 5000 x 288B); server_time=S.Respond; #chunks=1
+MulPIR,1.0,0.00144,True,288B,14 KB,21 KB,0,3910 ms,3.91,,MulPIR,Private file download (1MB DB - 5000 x 288B); server_time=S.Respond; #chunks=1
+Respire,0.256,0.25,False,256B,4.1 KB,2.0 KB,3.9 MB,1.26 s,1.26,16.8 s,Respire,Single-query; offline comm is client-specific public parameters
+Respire,0.512,0.25,True,256B,4.1 KB,2.0 KB,3.9 MB,1.26 s,1.26,16.8 s,Respire,Single-query; offline comm is client-specific public parameters
+Respire,1.0,1.0,False,256B,7.7 KB,2.0 KB,3.9 MB,3.48 s,3.48,,Respire,Single-query; preprocessing time not reported for 1 GB
+OnionPIRv2,0.256,0.9,True,3.75 KB,16 KB,13.5 KB,0,,N/A,,OnionPIRv2,Throughput=1109 MB/s; server_time=0.9GB/1.082 GB/s approx; server storage 0.63 MB; resp overhead 3.6x
+OnionPIRv2,0.512,0.9,True,3.75 KB,16 KB,13.5 KB,0,,N/A,,OnionPIRv2,Throughput=1109 MB/s; server_time=0.9GB/1.082 GB/s approx; server storage 0.63 MB; resp overhead 3.6x
+OnionPIRv2,1.0,0.9,False,3.75 KB,16 KB,13.5 KB,0,,N/A,,OnionPIRv2,Throughput=1109 MB/s; server_time=0.9GB/1.082 GB/s approx; server storage 0.63 MB; resp overhead 3.6x
+Pirouette,0.256,0.244,False,256B,36 B,2 KB,1.2 GB,19 s,19.0,,Pirouette,Database 256MB (2^20 × 256B); single-threaded
+Pirouette,0.512,0.244,True,256B,36 B,2 KB,1.2 GB,19 s,19.0,,Pirouette,Database 256MB (2^20 × 256B); single-threaded
+Pirouette,1.0,0.977,False,256B,36 B,2 KB,1.2 GB,26 s,26.0,,Pirouette,Database 1GB (2^22 × 256B); single-threaded
+NPIR,0.256,1.0,True,32 KB,84 KB,128 KB,0,5.84 s,5.84,13.32 s,NPIR,Preprocessing time is database setup cost; throughput=175.34 MB/s
+NPIR,0.512,1.0,True,32 KB,84 KB,128 KB,0,5.84 s,5.84,13.32 s,NPIR,Preprocessing time is database setup cost; throughput=175.34 MB/s
+NPIR,1.0,1.0,False,32 KB,84 KB,128 KB,0,5.84 s,5.84,13.32 s,NPIR,Preprocessing time is database setup cost; throughput=175.34 MB/s
+YPIR,0.256,1.0,True,1 bit,846 KB,12 KB,0,129 ms,0.129,,YPIR,Single-bit record retrieval; upload=846KB is query size (c1+c2+pk); download=12KB is response
+YPIR,0.512,1.0,True,1 bit,846 KB,12 KB,0,129 ms,0.129,,YPIR,Single-bit record retrieval; upload=846KB is query size (c1+c2+pk); download=12KB is response
+YPIR,1.0,1.0,False,1 bit,846 KB,12 KB,0,129 ms,0.129,,YPIR,Single-bit record retrieval; upload=846KB is query size (c1+c2+pk); download=12KB is response
+VIA,0.256,1.0,True,1 bit,473.1 KB,15.5 KB,0,0.442 s,0.442,1.06 s,VIA,VIA without offline communication; server_time=online_comp; update_time=offline_comp (server preprocessing/rebuild cost); throughput=online
+VIA,0.512,1.0,True,1 bit,473.1 KB,15.5 KB,0,0.442 s,0.442,1.06 s,VIA,VIA without offline communication; server_time=online_comp; update_time=offline_comp (server preprocessing/rebuild cost); throughput=online
+VIA,1.0,1.0,False,1 bit,473.1 KB,15.5 KB,0,0.442 s,0.442,1.06 s,VIA,VIA without offline communication; server_time=online_comp; update_time=offline_comp (server preprocessing/rebuild cost); throughput=online
+iSimplePIR,0.256,1.0,True,1 bit,240 KB,240 KB,1.26 MB,94.62 ms,0.09462000000000001,1.70 s,iSimplePIR,Entry-level row-major; 1% update of 1 GB DB; offline_hint_size=1.26 MB is incremental hint update (NOT full SimplePIR hint); full SimplePIR hint=121 MB; update_time=offline computation for incremental update
+iSimplePIR,0.512,1.0,True,1 bit,240 KB,240 KB,1.26 MB,94.62 ms,0.09462000000000001,1.70 s,iSimplePIR,Entry-level row-major; 1% update of 1 GB DB; offline_hint_size=1.26 MB is incremental hint update (NOT full SimplePIR hint); full SimplePIR hint=121 MB; update_time=offline computation for incremental update
+iSimplePIR,1.0,1.0,False,1 bit,240 KB,240 KB,1.26 MB,94.62 ms,0.09462000000000001,1.70 s,iSimplePIR,Entry-level row-major; 1% update of 1 GB DB; offline_hint_size=1.26 MB is incremental hint update (NOT full SimplePIR hint); full SimplePIR hint=121 MB; update_time=offline computation for incremental update

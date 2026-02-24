@@ -1,0 +1,95 @@
+# Spiral Construction Features
+# Source: "Spiral: Fast, High-Rate Single-Server PIR via FHE Composition" (2022-368.pdf)
+
+scheme: Spiral
+full_name: "Fast, High-Rate Single-Server PIR via FHE Composition"
+authors: "Samir Jordan Menon, David J. Wu"
+year: 2022
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "Spiral, Title and Abstract, p.1"
+
+  preprocessing:
+    query_independent: true
+    offline_communication: "public parameters only"
+    preprocessing_required: true
+    preprocessing_type: "server-side setup and public parameter generation"
+    provenance: "Spiral, Section 1.2, p.3 - public parameters are query-independent and reusable"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "Spiral, Section 1.1, p.3"
+    - assumption: "Regev encryption"
+      provenance: "Spiral, Section 1.1, p.3"
+    - assumption: "GSW (Gentry-Sahai-Waters) encryption"
+      provenance: "Spiral, Section 1.1 and 1.2, p.3"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    provenance: "Spiral, not discussed in paper"
+
+  database_model:
+    representation: "hypercube with dimensions 2^v1 × 2 × 2 × ... × 2"
+    record_indexing: "tuple (i, j1, ..., jν2) where i ∈ [0, 2^v1 - 1] and jℓ ∈ {0,1}"
+    provenance: "Spiral, Section 1.2 and Construction 4.1, p.4 and p.17"
+
+  technique:
+    base_scheme: "Regev encryption with GSW encryption"
+    key_innovation: "FHE composition via ciphertext translation between Regev and GSW"
+    description: "Translates between matrix Regev and GSW ciphertexts to enable fast homomorphic operations with controlled noise growth"
+    provenance: "Spiral, Section 1.2 and Section 3, p.3-5"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    large_records_variant: "SpiralPack for larger records with packing"
+    provenance: "Spiral, Section 1.2 and 4.1, p.3 and p.20"
+
+performance_characteristics:
+  rate:
+    value: "4.5× reduction in query size compared to OnionPIR"
+    concrete: "rate of 0.0122 for 256B records"
+    provenance: "Spiral, Abstract and Table 2, p.1 and p.29"
+
+  throughput:
+    value: "2× increase in server throughput compared to OnionPIR"
+    concrete: "688 MB/s for 100 KB records"
+    provenance: "Spiral, Abstract and Table 2, p.1 and p.29"
+
+  rate_vs_onionpir:
+    factor: "1.5×"
+    provenance: "Spiral, Abstract, p.1 and Table 2, p.29"
+
+  throughput_streaming:
+    value: "up to 1.9 GB/s for SpiralStreamPack"
+    comparison: "9.7× higher than FastPIR, 5.8× higher than OnionPIR"
+    provenance: "Spiral, Abstract and Table 4, p.1 and p.32"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Public parameters must be regenerated for any database change"
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database change requires regenerating public parameters and server setup"
+    provenance: "Spiral, Section 4, p.17-18 - public parameters are database-dependent"
+
+  client_rebuild_action: "none"
+  client_rebuild_description: "Public parameters are query-independent and survive database updates"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "ephemeral secret keys for query (discarded after response)"
+    preprocessing_output: "none stored client-side"
+    public_parameters: "14-47 MB (reusable, not stored per-query)"
+    provenance: "Spiral, Table 2 and Table 3, p.29-30"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time: "not explicitly benchmarked in paper"
+    notes: "Setup phase includes key generation and public parameter generation (see Construction 4.1)"

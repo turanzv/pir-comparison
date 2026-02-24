@@ -1,0 +1,16 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+Pirouette,base,0.244,2^20,256B,36 B,2 KB,1.2 GB,19 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,Database 256MB (2^20 × 256B); single-threaded
+Pirouette,base,0.977,2^22,256B,36 B,2 KB,1.2 GB,26 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,Database 1GB (2^22 × 256B); single-threaded
+Pirouette,base,7.813,2^25,256B,36 B,2 KB,1.2 GB,60 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,Database 8GB (2^25 × 256B); single-threaded
+Pirouette,par_phase_0,0.244,2^20,256B,36 B,2 KB,1.2 GB,8 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Phase 0 parallelized across 32 cores
+Pirouette,par_phase_0,0.977,2^22,256B,36 B,2 KB,1.2 GB,12 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Phase 0 parallelized across 32 cores
+Pirouette,par_phase_0,7.813,2^25,256B,36 B,2 KB,1.2 GB,51 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Phase 0 parallelized across 32 cores
+Pirouette,full_par,0.244,2^20,256B,36 B,2 KB,1.2 GB,7 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Fully parallelized all phases; throughput 36MB/s
+Pirouette,full_par,0.977,2^22,256B,36 B,2 KB,1.2 GB,9 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Fully parallelized all phases; throughput 109MB/s
+Pirouette,full_par,7.813,2^25,256B,36 B,2 KB,1.2 GB,14 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,Fully parallelized all phases; throughput 585MB/s
+PirouetteH,base,0.244,2^20,256B,55 B,2 KB,650 MB,15 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,PirouetteH (high-precision decomposition); single-threaded; query=55B
+PirouetteH,base,0.977,2^22,256B,57 B,2 KB,650 MB,21 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,PirouetteH variant; single-threaded; query=57B
+PirouetteH,base,7.813,2^25,256B,60 B,2 KB,650 MB,55 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz,512 GB,PirouetteH variant; single-threaded; query=60B
+PirouetteH,par_phase_0,0.244,2^20,256B,55 B,2 KB,650 MB,6 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,PirouetteH Phase 0 parallelized; 32 cores
+PirouetteH,par_phase_0,0.977,2^22,256B,57 B,2 KB,650 MB,9 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,PirouetteH Phase 0 parallelized; 32 cores
+PirouetteH,par_phase_0,7.813,2^25,256B,60 B,2 KB,650 MB,46 s,N/A,N/A,N/A,N/A,Pirouette,Table 7,11,False,Intel Xeon Gold 6248R @ 3.0 GHz (32 cores),512 GB,PirouetteH Phase 0 parallelized; 32 cores

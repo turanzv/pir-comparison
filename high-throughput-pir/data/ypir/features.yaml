@@ -1,0 +1,66 @@
+# YPIR Construction Features
+# Source: "YPIR: High-Throughput Single-Server PIR with Silent Preprocessing" (2024-270.pdf)
+
+scheme: YPIR
+full_name: "High-Throughput Single-Server PIR with Silent Preprocessing"
+authors: "Samir Jordan Menon, David J. Wu"
+year: 2024
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "YPIR, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: true
+    offline_communication: "none"
+    preprocessing_required: true
+    preprocessing_type: "server-side computation only"
+    provenance: "YPIR, Abstract, p.1 - 'without any offline communication'"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "YPIR, Section 2, p.7"
+    - assumption: "LWE (for baseline SimplePIR/DoublePIR components)"
+      provenance: "YPIR, Section 1.2, p.4"
+
+  batch_query_support:
+    single_client: false
+    cross_client: true
+    cross_client_description: "Server can batch process k queries from non-coordinating clients using single scan"
+    provenance: "YPIR, Section 1.1 and 4.3, p.3"
+
+  database_model:
+    representation: "matrix form D ∈ Z_p^(ℓ1 × ℓ2)"
+    record_indexing: "row-column pair (i,j)"
+    provenance: "YPIR, Section 1.2, p.4"
+
+  technique:
+    base_scheme: "DoublePIR"
+    key_innovation: "LWE-to-RLWE packing using Chen-Dai-Kim-Song transformation"
+    description: "Packs DoublePIR response into compact RLWE representation, eliminating hint download"
+    provenance: "YPIR, Section 1.1 and 1.2, p.2-4"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    large_records_variant: "YPIR+SP (applies packing to SimplePIR instead of DoublePIR)"
+    provenance: "YPIR, Section 1.1 and 4.6, p.3"
+
+performance_characteristics:
+  throughput:
+    value: "up to 83% of memory bandwidth"
+    concrete: "12.1 GB/s/core for 32 GB database"
+    provenance: "YPIR, Abstract, p.1"
+
+  throughput_comparison:
+    vs_simplepir: "97% of SimplePIR throughput"
+    vs_doublepir: "similar for large databases"
+    vs_hintlesspir: "2-6× higher throughput"
+    vs_tiptoe: "8-19× higher throughput"
+    provenance: "YPIR, Section 4, p.19-21"
+
+  preprocessing_speedup:
+    factor: "10-15×"
+    technique: "NTT-based precomputation with structured matrices"
+    provenance: "YPIR, Section 1.1 and 4.1, p.2"

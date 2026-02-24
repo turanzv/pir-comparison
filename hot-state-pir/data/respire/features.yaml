@@ -1,0 +1,102 @@
+# Respire Construction Features
+# Source: "RESPIRE: High-Rate PIR for Databases with Small Records" (2024-1165-2.pdf)
+# Fresh extraction for hot-state analysis (not copied from v1.0)
+
+scheme: Respire
+full_name: "RESPIRE: High-Rate PIR for Databases with Small Records"
+authors: "Alexander Burton, Samir Jordan Menon, David J. Wu"
+year: 2024
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "Respire, Title and Section 2, p.1,3"
+
+  preprocessing:
+    silent: true
+    offline_communication: "none (client-specific public parameters)"
+    preprocessing_required: true
+    preprocessing_type: "server-side database packing and NTT transformation"
+    provenance: "Respire, Section 4.2, p.20 - SetupDB packs database records into ring elements"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "Respire, Section 2.1, p.4 - Definition 2.3"
+    - assumption: "Circular security (for key-switching matrices)"
+      provenance: "Respire, Section 3.2, p.11 - circular security assumption"
+
+  batch_query_support:
+    single_client: true
+    cross_client: false
+    cross_client_description: "Batch queries supported via probabilistic batch codes (single client issuing multiple queries)"
+    provenance: "Respire, Section 3.2 and 4.3, p.12,20"
+
+  database_model:
+    representation: "(1 + v2 + v3)-dimensional hypercube with record packing"
+    record_indexing: "triple (α, β, γ)"
+    provenance: "Respire, Section 3.1, p.10 - database as hypercube with first dimension v1=2^v1"
+
+  technique:
+    base_scheme: "Spiral"
+    key_innovation: "Ring switching for query and response compression; record packing with dimension reduction"
+    description: "Leverages subrings for compression, packing multiple records per RLWE encoding, dimension reduction via ring switching"
+    provenance: "Respire, Abstract and Section 1.1, p.1-2"
+
+  record_size_support:
+    small_records: true
+    large_records: false
+    large_records_variant: "Optimized for small records (256 bytes); compression techniques less effective for large records"
+    provenance: "Respire, Abstract, p.1 - 'tailored for databases of small records'"
+
+performance_characteristics:
+  throughput:
+    value: "200-400 MB/s server computation throughput"
+    concrete: "204 MB/s for 256 MB DB, 295 MB/s for 1 GB DB, 393 MB/s for 8 GB DB (single query)"
+    provenance: "Respire, Table 1, p.19"
+
+  throughput_comparison:
+    vs_spiral: "about 26% slower than Spiral (200-400 MB/s vs 200-530 MB/s)"
+    vs_simplepir: "27-50× slower than SimplePIR but 21-42× less communication"
+    vs_hintlesspir: "comparable throughput, much lower communication"
+    vs_ypir: "up to 27× smaller communication, higher throughput for small queries"
+    provenance: "Respire, Abstract and Table 1, p.1,19"
+
+  communication_efficiency:
+    value: "5.9× reduction in online communication vs best previous lattice scheme (Spiral)"
+    concrete: "6.1 KB total communication for 256 MB DB with 256-byte records"
+    provenance: "Respire, Abstract, p.1"
+
+  response_compression:
+    value: "3.9× reduction in query size, 10× reduction in response size vs Spiral"
+    description: "Uses ring switching and dimension reduction to compress queries and responses"
+    provenance: "Respire, Section 3, p.6"
+
+  batch_query_characteristics:
+    value: "3.4-7.1× reduction in total communication for batches up to 128 queries"
+    concrete: "For batch size 32 on 256 MB DB: 67.0 KB query, 31.8 KB response (vs single query: 4.1 KB query, 2.0 KB response)"
+    provenance: "Respire, Table 2, p.21"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Database-dependent preprocessing (packing + NTT) must be re-run for any database change"
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database modification requires full re-preprocessing. Database records are packed into ring elements during SetupDB; changes invalidate packed representation."
+    provenance: "Respire, Section 3.1 and 4.2, p.10,20 - server preprocessing packs database records into ring elements"
+
+  client_rebuild_action: "none"
+  client_rebuild_description: "3.9 MB public parameters remain valid across DB updates; clients can immediately issue new queries without any re-setup"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "client-specific public parameters (3.9 MB for single-query; shared across queries for same client)"
+    preprocessing_output: "none stored client-side"
+    provenance: "Respire, Table 1, p.19 - 'Offline Comm.' is public parameters; Section 2.1, p.3 - client uploads reusable query key in offline phase"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every DB update"
+    rebuild_time: "16.8 s for 256 MB DB, 569 s for 8 GB DB (scales linearly with DB size)"
+    provenance: "Respire, Section 4.2, p.20 - server preprocessing time"

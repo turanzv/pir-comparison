@@ -1,0 +1,17 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+OnionPIR,stateless,~0.002,2^16,30B,64 KB,128 KB,0,24.9 s,,,,N/A,OnionPIR,Table 3,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Stateless variant; TotalComputation (QueryUnpack 3.6s + DotProducts 21.3s)
+OnionPIR,stateless,~0.008,2^18,30B,64 KB,128 KB,0,101.1 s,,,,N/A,OnionPIR,Table 3,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Stateless variant; TotalComputation (QueryUnpack 4.1s + DotProducts 97.0s)
+OnionPIR,stateless,~0.03,2^20,30B,64 KB,128 KB,0,400.9 s,,,,N/A,OnionPIR,Table 3,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Stateless variant; TotalComputation (QueryUnpack 4.6s + DotProducts 396.3s)
+OnionPIR,stateless,~0.5,2^24,30B,64 KB,128 KB,0,6416.2 s,,,,N/A,OnionPIR,Table 3,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Stateless variant; TotalComputation (QueryUnpack 5.5s + DotProducts 6410.7s)
+OnionPIR,stateful-online,~0.002,2^16,30B,64.1 KB,128 KB,0,3.1 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Online phase only
+OnionPIR,stateful-online,~0.008,2^18,30B,64.2 KB,128 KB,0,6.3 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Online phase only
+OnionPIR,stateful-online,~0.03,2^20,30B,64.2 KB,128 KB,0,25.1 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Online phase only
+OnionPIR,stateful-online,~0.5,2^24,30B,64.5 KB,128 KB,0,200.5 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Online phase only
+OnionPIR,stateful-offline,~0.002,2^16,30B,11.0 KB,128 KB,0,10.6 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Offline phase - would be update cost
+OnionPIR,stateful-offline,~0.008,2^18,30B,23.1 KB,128 KB,0,23.2 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Offline phase - would be update cost
+OnionPIR,stateful-offline,~0.03,2^20,30B,24.6 KB,128 KB,0,25.0 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Offline phase - would be update cost
+OnionPIR,stateful-offline,~0.5,2^24,30B,66.5 KB,128 KB,0,87.1 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Offline phase - would be update cost
+OnionPIR,stateful-total,~0.002,2^16,30B,75.1 KB,256 KB,variable,13.7 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Total amortized (offline + online)
+OnionPIR,stateful-total,~0.008,2^18,30B,87.3 KB,256 KB,variable,29.5 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Total amortized (offline + online)
+OnionPIR,stateful-total,~0.03,2^20,30B,88.8 KB,256 KB,variable,50.1 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Total amortized (offline + online)
+OnionPIR,stateful-total,~0.5,2^24,30B,131.0 KB,256 KB,variable,287.6 s,,,,N/A,OnionPIR,Table 4,11,False,Amazon EC2 c5.2xlarge (Intel Xeon Platinum 8124M @ 3 GHz),32 GB,Total amortized (offline + online)

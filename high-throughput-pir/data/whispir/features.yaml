@@ -1,0 +1,74 @@
+# WhisPIR Construction Features
+# Source: "WhisPIR: Stateless Private Information Retrieval with Low Communication" (2024-266.pdf)
+
+scheme: WhisPIR
+full_name: "Stateless Private Information Retrieval with Low Communication"
+authors: "Leo de Castro, Kevin Lewi, G. Edward Suh"
+year: 2024
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "WhisPIR, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: false
+    offline_communication: "none"
+    preprocessing_required: false
+    client_state: "none (ephemeral clients)"
+    server_state: "none (fully stateless)"
+    provenance: "WhisPIR, Abstract, p.1 - 'fully stateless PIR protocol', 'clients are all ephemeral'"
+
+  cryptographic_assumptions:
+    - assumption: "BGV homomorphic encryption"
+      provenance: "WhisPIR, Section 2.2, p.5"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "WhisPIR, Section 2, p.4"
+
+  batch_query_support:
+    single_client: true
+    cross_client: false
+    description: "Fine-grain query batching for single client (Cuckoo hashing double lookup)"
+    provenance: "WhisPIR, Section 5, p.12"
+
+  database_model:
+    representation: "database split into chunks"
+    chunking: "adjustable chunk count for communication-computation tradeoff"
+    provenance: "WhisPIR, Section 4.1, p.9"
+
+  technique:
+    base_scheme: "SealPIR/OnionPIR with BGV"
+    key_innovation: "Optimized index expansion with single rotation key, non-compact BGV variant"
+    index_expansion: "improved algorithm for single rotation key setting"
+    provenance: "WhisPIR, Abstract and Section 3.1, p.1 and p.7"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    optimal_range: "<= 256 bytes"
+    large_record_note: "Performance degrades for 32 KB entries compared to HintlessPIR"
+    provenance: "WhisPIR, Section 4.2, p.10"
+
+performance_characteristics:
+  statefulness:
+    value: "fully stateless"
+    client_ephemeral: true
+    no_offline_phase: true
+    provenance: "WhisPIR, Abstract, p.1"
+
+  communication:
+    vs_spiral: "lower total communication for < 120 queries (1 GB database)"
+    vs_simplepir: "significantly lower total communication (no large client digest)"
+    vs_hintlesspir: "lower communication for databases with entries <= 256 bytes"
+    provenance: "WhisPIR, Section 4.2, p.10-11"
+
+  computation:
+    vs_spiral: "faster computation than Spiral for all database sizes"
+    vs_simplepir: "slower than SimplePIR (SimplePIR ~100ms per GB)"
+    vs_hintlesspir: "faster for small entries, slower for 32 KB entries (8 GB database)"
+    provenance: "WhisPIR, Section 4.2, p.10-11"
+
+  tradeoff:
+    description: "Tunable communication-computation tradeoff via chunking and index splitting"
+    shape: "roughly 1/x curve - can save 10× computation for 2× communication"
+    provenance: "WhisPIR, Section 4.2, p.10"

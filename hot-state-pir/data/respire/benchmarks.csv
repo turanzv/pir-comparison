@@ -1,0 +1,8 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+Respire,base,0.25,2^20,256B,4.1 KB,2.0 KB,3.9 MB,1.26 s,204 MB/s,16.8 s,N/A,N/A,Respire,Table 1,19,False,Intel Xeon Platinum 8175M,32 GB,Single-query; offline comm is client-specific public parameters
+Respire,base,1,2^22,256B,7.7 KB,2.0 KB,3.9 MB,3.48 s,295 MB/s,N/A,N/A,N/A,Respire,Table 1,19,False,Intel Xeon Platinum 8175M,32 GB,Single-query; preprocessing time not reported for 1 GB
+Respire,base,8,2^25,256B,14.8 KB,2.0 KB,3.9 MB,20.84 s,393 MB/s,569 s,N/A,N/A,Respire,Table 1,19,False,Intel Xeon Platinum 8175M,32 GB,Single-query; preprocessing = full rebuild cost
+Respire,batch-32,0.25,2^20,256B,67.0 KB,31.8 KB,4.6 MB,15.02 s,,N/A,N/A,N/A,Respire,Table 2,21,False,Intel Xeon Platinum 8175M,32 GB,Batch size 32; throughput not computed for batches
+Respire,batch-256,0.25,2^20,256B,326 KB,234 KB,4.6 MB,60.04 s,,N/A,N/A,N/A,Respire,Table 2,21,False,Intel Xeon Platinum 8175M,32 GB,Batch size 256
+Respire,batch-32,1,2^22,256B,113 KB,31.8 KB,4.6 MB,28.12 s,,N/A,N/A,N/A,Respire,Table 2,21,False,Intel Xeon Platinum 8175M,32 GB,Batch size 32
+Respire,batch-256,1,2^22,256B,513 KB,230 KB,4.6 MB,86.90 s,,N/A,N/A,N/A,Respire,Table 2,21,False,Intel Xeon Platinum 8175M,32 GB,Batch size 256

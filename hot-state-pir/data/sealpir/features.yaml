@@ -1,0 +1,98 @@
+# SealPIR Construction Features
+# Source: "PIR with compressed queries and amortized query processing" (2017-1142.pdf)
+
+scheme: SealPIR
+full_name: "PIR with compressed queries and amortized query processing"
+authors: "Sebastian Angel, Hao Chen, Kim Laine, Srinath Setty"
+year: 2017
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "SealPIR, Abstract and Section 1, p.1"
+
+  preprocessing:
+    required: true
+    preprocessing_type: "database-dependent server-side preprocessing"
+    offline_communication: "none"
+    description: "Database preprocessing required to reduce computational costs"
+    provenance: "SealPIR, Section 3.4, p.4 - 'preprocessing the database'"
+
+  cryptographic_assumptions:
+    - assumption: "BV (Brakerski-Vaikuntanathan) FHE"
+      provenance: "SealPIR, Section 3, p.3"
+    - assumption: "FV (Fan-Vercauteren) homomorphic encryption"
+      provenance: "SealPIR, Section 3, p.3-4"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "SealPIR, Section 3, p.3"
+
+  technique:
+    base_scheme: "XPIR with oblivious expansion"
+    key_innovation: "Compressed queries and oblivious expansion"
+    description: "Reduces query size by factor 274x using oblivious expansion and compression techniques"
+    provenance: "SealPIR, Abstract, p.1"
+
+  query_compression:
+    technique: "Oblivious expansion"
+    description: "Client sends compressed query; server expands it obliviously to full selection vector"
+    compression_factor: "up to 274x for 288-byte elements"
+    provenance: "SealPIR, Section 3.1-3.3, p.3-4"
+
+  batch_query_support:
+    single_client: false
+    cross_client: true
+    cross_client_description: "Probabilistic batch codes (PBC) enable amortizing computation across multiple queries from same client"
+    provenance: "SealPIR, Section 4 and 5, p.5-9"
+
+  database_model:
+    representation: "FV plaintexts encoding database elements"
+    record_indexing: "index i ∈ [1,n]"
+    provenance: "SealPIR, Section 3.2, p.4"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    description: "Supports 288B to 2MB entries efficiently"
+    provenance: "SealPIR, Table 1 and Section 7, p.7 and p.10-11"
+
+performance_characteristics:
+  query_size_reduction:
+    value: "274× smaller queries than XPIR"
+    concrete: "64 KB vs 17.5 MB for 2^20 element database"
+    provenance: "SealPIR, Abstract and Figure 9, p.1 and p.11"
+
+  throughput:
+    value: "50% higher throughput than XPIR"
+    context: "with d=3 recursion on 2^30 element database"
+    provenance: "SealPIR, Figure 11, p.12"
+
+  computation_overhead:
+    value: "11-24% CPU overhead over XPIR for client"
+    server_overhead: "comparable to XPIR when using oblivious expansion"
+    provenance: "SealPIR, Abstract and Section 7, p.1 and p.10-11"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Database-dependent preprocessing must be re-run for any DB change"
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database modification requires full re-preprocessing of the entire database"
+    provenance: "SealPIR, Section 3.4, p.4 - preprocessing is database-dependent"
+
+  client_rebuild_action: "none"
+  client_rebuild_description: "Ephemeral keys, 0 bytes stored client-side; rebuild is transparent to client"
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes"
+    key_material: "FHE secret key (ephemeral per query)"
+    preprocessing_output: "none stored client-side"
+    description: "Client only stores secret key; no offline hints required"
+    provenance: "SealPIR, Section 3, p.3 - client generates query from secret key"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time: "varies by database size (see benchmarks.csv preprocessing columns)"
+    note: "Preprocessing time equals full rebuild time for database updates"

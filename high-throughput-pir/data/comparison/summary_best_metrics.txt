@@ -1,0 +1,9 @@
+BEST AT EACH METRIC (8 GB)
+================================================================================
+
+Fastest Throughput:   YPIR at 11878.4 MB/s
+Lowest Latency:       YPIR at 687.0 ms
+Lowest Communication: Respire at 16.8 KB total
+
+No Preprocessing Required: 
+================================================================================

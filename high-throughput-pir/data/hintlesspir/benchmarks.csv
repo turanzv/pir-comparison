@@ -1,0 +1,36 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_mb_s_per_core,prep_time,client_recovery_time,source,table_figure,page,approximated,cpu,ram,notes
+HintlessPIR,single-thread,0.008,2^20,8B,334 KB,288 KB,0,233 ms,35,3.11 s,4.78 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,2^20 x 8B database (8 MB)
+HintlessPIR,single-thread,0.262,2^20,256B,388 KB,1540 KB,0,385 ms,698,51.57 s,25.50 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,2^20 x 256B database (268 MB)
+HintlessPIR,single-thread,0.525,2^26,8B,415 KB,2212 KB,0,478 ms,1122,93.58 s,36.66 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,2^26 x 8B database (537 MB)
+HintlessPIR,single-thread,1.073,2^30,1B,453 KB,3080 KB,0,613 ms,1750,199.15 s,51.00 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,2^30 x 1B database (1.07 GB)
+HintlessPIR,single-thread,8.589,2^18,32KB,1502 KB,3080 KB,0,1347 ms,6376,2128 s,52.32 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,2^18 x 32KB database (8.59 GB)
+HintlessPIR,four-thread,0.008,2^20,8B,334 KB,288 KB,0,115 ms,70,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+HintlessPIR,four-thread,0.262,2^20,256B,388 KB,1540 KB,0,162 ms,1660,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+HintlessPIR,four-thread,0.525,2^26,8B,415 KB,2212 KB,0,193 ms,2780,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+HintlessPIR,four-thread,1.073,2^30,1B,453 KB,3080 KB,0,232 ms,4620,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+HintlessPIR,four-thread,8.589,2^18,32KB,1502 KB,3080 KB,0,418 ms,20530,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+Tiptoe PIR,single-thread,0.008,2^20,8B,23 MB,333 KB,0,295 ms,28,0.96 s,1.69 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,From HintlessPIR paper benchmarks
+Tiptoe PIR,single-thread,0.262,2^20,256B,23 MB,1336 KB,0,963 ms,278,46.39 s,7.69 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,From HintlessPIR paper benchmarks
+Tiptoe PIR,single-thread,0.525,2^26,8B,23 MB,2002 KB,0,1393 ms,385,85.24 s,10.81 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,From HintlessPIR paper benchmarks
+Tiptoe PIR,single-thread,1.073,2^30,1B,23 MB,2671 KB,0,1890 ms,568,188.03 s,14.67 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,From HintlessPIR paper benchmarks
+Tiptoe PIR,single-thread,8.589,2^18,32KB,24 MB,2925 KB,0,2675 ms,3211,2116 s,15.28 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,From HintlessPIR paper benchmarks
+SimplePIR,single-thread,0.008,2^20,8B,12 KB,12 KB,16 MB,0.75 ms,11201,0.96 s,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+SimplePIR,single-thread,0.262,2^20,256B,66 KB,66 KB,92 MB,28 ms,9675,45.39 s,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+SimplePIR,single-thread,0.525,2^26,8B,93 KB,93 KB,131 MB,53 ms,10046,85.24 s,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+SimplePIR,single-thread,1.073,2^30,1B,131 KB,131 KB,185 MB,105 ms,10268,188.03 s,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+SimplePIR,single-thread,8.589,2^18,32KB,1180 KB,117 KB,185 MB,841 ms,10213,2116 s,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+SimplePIR,four-thread,0.008,2^20,8B,12 KB,12 KB,16 MB,0.30 ms,28150,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+SimplePIR,four-thread,0.262,2^20,256B,66 KB,66 KB,92 MB,7 ms,38780,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+SimplePIR,four-thread,0.525,2^26,8B,93 KB,93 KB,131 MB,14 ms,39220,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+SimplePIR,four-thread,1.073,2^30,1B,131 KB,131 KB,185 MB,27 ms,40360,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+SimplePIR,four-thread,8.589,2^18,32KB,1180 KB,117 KB,185 MB,213 ms,40420,,,HintlessPIR,Table 3,30,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parallelized on 4 cores
+DoublePIR,single-thread,0.008,2^20,8B,352 KB,352 KB,242 MB,1.19 ms,7046,,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+DoublePIR,single-thread,0.262,2^20,256B,352 KB,10035 KB,6897 MB,29 ms,9340,,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+DoublePIR,single-thread,0.525,2^26,8B,354 KB,352 KB,242 MB,58 ms,9288,,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+DoublePIR,single-thread,1.073,2^30,1B,398 KB,44 KB,31 MB,113 ms,9506,,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint must be downloaded once per database update
+DoublePIR,single-thread,8.589,2^18,32KB,352 KB,1273 MB,874 GB,1120 ms,7672,,,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Hint 874 GB - impractical for large databases
+Spiral,single-thread,0.008,2^20,8B,16 KB,21 KB,8 MB (param),691 ms,12,4.03 s,139 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parameter size = key materials for RGSW expansion
+Spiral,single-thread,0.262,2^20,256B,16 KB,21 KB,8 MB (param),694 ms,387,110.57 s,193 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parameter size = key materials for RGSW expansion
+Spiral,single-thread,0.525,2^26,8B,16 KB,21 KB,9 MB (param),1229 ms,436,241.46 s,326 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parameter size = key materials for RGSW expansion
+Spiral,single-thread,1.073,2^30,1B,16 KB,21 KB,9 MB (param),2319 ms,463,485.53 s,326 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parameter size = key materials for RGSW expansion
+Spiral,single-thread,8.589,2^18,32KB,16 KB,61 KB,10 MB (param),12769 ms,673,,326 ms,HintlessPIR,Table 1 & 2,28-29,False,Intel Sapphire Rapids @ 3.0 GHz,128 GB,Parameter size = key materials for RGSW expansion

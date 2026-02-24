@@ -1,0 +1,109 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_mb_s_per_core,prep_time,client_recovery_time,source,table_figure,page,approximated,cpu,ram,notes
+YPIR,,1,2^33,1-bit,384 KB,12 KB,,140 ms,7420,32 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+SimpleYPIR,,1,2^33,1-bit,112 KB,228 KB,,600 ms,1720,119 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,1,2^33,1-bit,14 KB,224 KB,,780 ms,1310,14 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2352 KB
+HintlessPIR,,1,2^33,1-bit,128 KB,1748 KB,,750 ms,1370,213 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe0,1-bit,1,2^33,1-bit,384 KB,36 KB,,120 ms,8750,43 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 504 KB
+InsPIRe,1-bit config-1,1,2^33,1-bit,40 KB,52 KB,,1100 ms,930,103 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 172 KB
+InsPIRe,1-bit config-2,1,2^33,1-bit,60 KB,52 KB,,670 ms,1530,66 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 191 KB
+InsPIRe,1-bit config-3,1,2^33,1-bit,109 KB,52 KB,,470 ms,2200,47 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 241 KB
+InsPIRe,1-bit config-4,1,2^33,1-bit,113 KB,52 KB,,440 ms,2310,42 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 244 KB
+InsPIRe,1-bit config-5,1,2^33,1-bit,214 KB,52 KB,,360 ms,2880,37 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 345 KB
+InsPIRe,1-bit config-6,1,2^33,1-bit,215 KB,52 KB,,320 ms,3230,35 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 347 KB
+InsPIRe(2),1-bit config-1,1,2^33,1-bit,140 KB,12 KB,,650 ms,1580,87 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 236 KB
+InsPIRe(2),1-bit config-2,1,2^33,1-bit,196 KB,12 KB,,400 ms,2530,77 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe(2),1-bit config-3,1,2^33,1-bit,308 KB,12 KB,,280 ms,3670,99 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 404 KB
+YPIR,,8,2^36,1-bit,1024 KB,12 KB,,830 ms,9830,187 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+SimpleYPIR,,8,2^36,1-bit,448 KB,444 KB,,1850 ms,4420,283 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,8,2^36,1-bit,14 KB,224 KB,,5910 ms,1390,118 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2688 KB
+HintlessPIR,,8,2^36,1-bit,512 KB,3316 KB,,2030 ms,4040,1500 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe0,1-bit,8,2^36,1-bit,1024 KB,36 KB,,810 ms,10060,200 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1144 KB
+InsPIRe,1-bit config-1,8,2^36,1-bit,106 KB,52 KB,,4680 ms,1750,402 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 238 KB
+InsPIRe,1-bit config-2,8,2^36,1-bit,132 KB,52 KB,,2670 ms,3070,235 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 264 KB
+InsPIRe,1-bit config-3,8,2^36,1-bit,225 KB,52 KB,,1850 ms,4440,157 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 357 KB
+InsPIRe,1-bit config-4,8,2^36,1-bit,431 KB,52 KB,,1390 ms,5880,118 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 562 KB
+InsPIRe,1-bit config-5,8,2^36,1-bit,855 KB,52 KB,,1150 ms,7150,94 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 986 KB
+InsPIRe(2),1-bit config-1,8,2^36,1-bit,532 KB,12 KB,,1360 ms,6010,581 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 628 KB
+InsPIRe(2),1-bit config-2,8,2^36,1-bit,532 KB,96 KB,,1340 ms,6110,597 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 712 KB
+InsPIRe(2),1-bit config-3,8,2^36,1-bit,980 KB,12 KB,,1120 ms,7320,579 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1076 KB
+YPIR,,32,2^38,1-bit,2048 KB,12 KB,,3390 ms,9680,724 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+SimpleYPIR,,32,2^38,1-bit,896 KB,888 KB,,5610 ms,5840,706 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,32,2^38,1-bit,14 KB,224 KB,,50570 ms,650,445 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2912 KB
+HintlessPIR,,32,2^38,1-bit,1024 KB,6452 KB,,5910 ms,5550,5700 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe0,1-bit,32,2^38,1-bit,2048 KB,36 KB,,3390 ms,9670,731 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2168 KB
+InsPIRe,1-bit config-1,32,2^38,1-bit,265 KB,52 KB,,7390 ms,4430,589 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 397 KB
+InsPIRe,1-bit config-2,32,2^38,1-bit,450 KB,52 KB,,5280 ms,6210,421 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 582 KB
+InsPIRe,1-bit config-3,32,2^38,1-bit,477 KB,52 KB,,5260 ms,6230,379 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 609 KB
+InsPIRe,1-bit config-4,32,2^38,1-bit,861 KB,52 KB,,4430 ms,7400,339 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 993 KB
+InsPIRe,1-bit config-5,32,2^38,1-bit,874 KB,52 KB,,4410 ms,7430,318 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 1006 KB
+InsPIRe,1-bit config-6,32,2^38,1-bit,1709 KB,52 KB,,4010 ms,8180,291 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 1841 KB
+InsPIRe(2),1-bit config-1,32,2^38,1-bit,980 KB,96 KB,,4320 ms,7580,2306 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1160 KB
+InsPIRe(2),1-bit config-2,32,2^38,1-bit,1876 KB,12 KB,,3880 ms,8450,2128 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1972 KB
+InsPIRe(2),1-bit config-3,32,2^38,1-bit,1876 KB,96 KB,,3820 ms,8570,2340 s,,InsPIRe,Table 2,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2056 KB
+SimpleYPIR,,1,2^24,64B,112 KB,228 KB,,600 ms,1720,119 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,1,2^24,64B,14 KB,224 KB,,780 ms,1310,14 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2352 KB
+HintlessPIR,,1,2^24,64B,128 KB,1748 KB,,750 ms,1370,213 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,64B config-1,1,2^24,64B,40 KB,52 KB,,1100 ms,930,103 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 172 KB
+InsPIRe,64B config-2,1,2^24,64B,60 KB,52 KB,,670 ms,1530,66 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 191 KB
+InsPIRe,64B config-3,1,2^24,64B,109 KB,52 KB,,470 ms,2200,47 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 241 KB
+InsPIRe,64B config-4,1,2^24,64B,113 KB,52 KB,,440 ms,2310,42 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 244 KB
+InsPIRe,64B config-5,1,2^24,64B,214 KB,52 KB,,360 ms,2880,37 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 345 KB
+InsPIRe,64B config-6,1,2^24,64B,215 KB,52 KB,,320 ms,3230,35 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 347 KB
+InsPIRe(2),64B config-1,1,2^24,64B,140 KB,12 KB,,650 ms,1580,87 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 236 KB
+InsPIRe(2),64B config-2,1,2^24,64B,196 KB,12 KB,,400 ms,2530,77 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe(2),64B config-3,1,2^24,64B,308 KB,12 KB,,280 ms,3670,98 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 404 KB
+InsPIRe(2),64B config-4,1,2^24,64B,532 KB,12 KB,,210 ms,4850,99 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 628 KB
+SimpleYPIR,,8,2^27,64B,448 KB,444 KB,,1850 ms,4420,283 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,8,2^27,64B,14 KB,224 KB,,5910 ms,1390,118 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2688 KB
+HintlessPIR,,8,2^27,64B,512 KB,3316 KB,,2030 ms,4040,1500 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,64B config-1,8,2^27,64B,106 KB,52 KB,,4680 ms,1750,402 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 238 KB
+InsPIRe,64B config-2,8,2^27,64B,132 KB,52 KB,,2670 ms,3070,235 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 264 KB
+InsPIRe,64B config-3,8,2^27,64B,225 KB,52 KB,,1850 ms,4440,157 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 357 KB
+InsPIRe,64B config-4,8,2^27,64B,431 KB,52 KB,,1390 ms,5880,118 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 562 KB
+InsPIRe,64B config-5,8,2^27,64B,855 KB,52 KB,,1150 ms,7150,94 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 986 KB
+InsPIRe(2),64B config-1,8,2^27,64B,532 KB,12 KB,,1360 ms,6010,581 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 628 KB
+InsPIRe(2),64B config-2,8,2^27,64B,532 KB,96 KB,,1340 ms,6110,597 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 712 KB
+InsPIRe(2),64B config-3,8,2^27,64B,980 KB,12 KB,,1120 ms,7320,579 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1076 KB
+InsPIRe(2),64B config-4,8,2^27,64B,1876 KB,96 KB,,1020 ms,8050,467 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2056 KB
+SimpleYPIR,,32,2^29,64B,896 KB,888 KB,,5610 ms,5840,706 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,32,2^29,64B,14 KB,224 KB,,50570 ms,650,446 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2912 KB
+HintlessPIR,,32,2^29,64B,1024 KB,6452 KB,,5910 ms,5550,5700 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,64B config-1,32,2^29,64B,265 KB,52 KB,,7390 ms,4430,589 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 397 KB
+InsPIRe,64B config-2,32,2^29,64B,450 KB,52 KB,,5280 ms,6210,421 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 582 KB
+InsPIRe,64B config-3,32,2^29,64B,477 KB,52 KB,,5260 ms,6230,379 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 609 KB
+InsPIRe,64B config-4,32,2^29,64B,861 KB,52 KB,,4430 ms,7400,339 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 993 KB
+InsPIRe,64B config-5,32,2^29,64B,874 KB,52 KB,,4410 ms,7430,318 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 1006 KB
+InsPIRe,64B config-6,32,2^29,64B,1709 KB,52 KB,,4010 ms,8180,291 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 80 KB; total comm = 1841 KB
+InsPIRe(2),64B config-1,32,2^29,64B,980 KB,96 KB,,4320 ms,7580,2306 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1160 KB
+InsPIRe(2),64B config-2,32,2^29,64B,1876 KB,12 KB,,3880 ms,8450,2128 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1972 KB
+InsPIRe(2),64B config-3,32,2^29,64B,1876 KB,96 KB,,3820 ms,8570,2340 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2056 KB
+InsPIRe(2),64B config-4,32,2^29,64B,3668 KB,12 KB,,3630 ms,9030,2114 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 3764 KB
+InsPIRe(2),64B config-5,32,2^29,64B,7252 KB,12 KB,,3510 ms,9330,2111 s,,InsPIRe,Table 3,21,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 7348 KB
+SimpleYPIR,,1,2^15,32KB,112 KB,228 KB,,600 ms,1720,119 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,1,2^15,32KB,14 KB,224 KB,,780 ms,1310,14 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2352 KB
+HintlessPIR,,1,2^15,32KB,128 KB,1748 KB,,750 ms,1370,213 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,32KB config-1,1,2^15,32KB,91 KB,96 KB,,4270 ms,240,307 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 271 KB
+InsPIRe,32KB config-2,1,2^15,32KB,98 KB,96 KB,,2210 ms,460,177 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 278 KB
+InsPIRe,32KB config-3,1,2^15,32KB,112 KB,96 KB,,1170 ms,880,106 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 292 KB
+InsPIRe,32KB config-4,1,2^15,32KB,140 KB,96 KB,,640 ms,1600,83 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 320 KB
+InsPIRe,32KB config-5,1,2^15,32KB,196 KB,96 KB,,410 ms,2500,72 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 376 KB
+InsPIRe,32KB config-6,1,2^15,32KB,308 KB,96 KB,,280 ms,3620,86 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 488 KB
+SimpleYPIR,,8,2^18,32KB,448 KB,444 KB,,1850 ms,4420,283 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,8,2^18,32KB,14 KB,224 KB,,5910 ms,1390,118 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2688 KB
+HintlessPIR,,8,2^18,32KB,512 KB,3316 KB,,2030 ms,4040,1500 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,32KB config-1,8,2^18,32KB,140 KB,96 KB,,5220 ms,1570,547 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 320 KB
+InsPIRe,32KB config-2,8,2^18,32KB,196 KB,96 KB,,3010 ms,2720,470 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 376 KB
+InsPIRe,32KB config-3,8,2^18,32KB,308 KB,96 KB,,1920 ms,4260,598 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 488 KB
+InsPIRe,32KB config-4,8,2^18,32KB,532 KB,96 KB,,1340 ms,6110,597 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 712 KB
+InsPIRe,32KB config-5,8,2^18,32KB,980 KB,96 KB,,1120 ms,7280,538 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1160 KB
+InsPIRe,32KB config-6,8,2^18,32KB,1876 KB,96 KB,,1020 ms,8050,467 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2056 KB
+SimpleYPIR,,32,2^20,32KB,896 KB,888 KB,,5610 ms,5840,706 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 462 KB
+KSPIR,,32,2^20,32KB,14 KB,224 KB,,50570 ms,650,446 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 2912 KB
+HintlessPIR,,32,2^20,32KB,1024 KB,6452 KB,,5910 ms,5550,5700 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,InsPIRe paper baseline; upload keys = 360 KB
+InsPIRe,32KB config-1,32,2^20,32KB,196 KB,192 KB,,15470 ms,2120,2052 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 472 KB
+InsPIRe,32KB config-2,32,2^20,32KB,308 KB,96 KB,,7640 ms,4290,2581 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 488 KB
+InsPIRe,32KB config-3,32,2^20,32KB,532 KB,96 KB,,5480 ms,5980,2569 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 712 KB
+InsPIRe,32KB config-4,32,2^20,32KB,980 KB,96 KB,,4320 ms,7580,2306 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 1160 KB
+InsPIRe,32KB config-5,32,2^20,32KB,1876 KB,96 KB,,3820 ms,8570,2340 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 2056 KB
+InsPIRe,32KB config-6,32,2^20,32KB,3668 KB,96 KB,,3650 ms,8980,2053 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 3848 KB
+InsPIRe,32KB config-7,32,2^20,32KB,7252 KB,96 KB,,3500 ms,9360,1945 s,,InsPIRe,Table 4,22,False,Intel Xeon CPU @ 2.6 GHz,,Single-threaded; upload keys = 84 KB; total comm = 7432 KB

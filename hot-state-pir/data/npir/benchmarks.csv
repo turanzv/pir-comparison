@@ -1,0 +1,12 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+NPIR,base,1,2^15,32 KB,84 KB,128 KB,0,5.84 s,N/A,13.32 s,N/A,N/A,NPIR,Table 1,16,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Preprocessing time is database setup cost; throughput=175.34 MB/s
+NPIR,base,4,2^17,32 KB,84 KB,128 KB,0,9.79 s,N/A,52.47 s,N/A,N/A,NPIR,Table 1,16,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Preprocessing time is database setup cost; throughput=418.39 MB/s
+NPIR,base,8,2^18,32 KB,84 KB,128 KB,0,14.87 s,N/A,111.06 s,N/A,N/A,NPIR,Table 1,16,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Preprocessing time is database setup cost; throughput=550.91 MB/s
+NPIR,base,16,2^19,32 KB,84 KB,128 KB,0,24.76 s,N/A,222.79 s,N/A,N/A,NPIR,Table 1,16,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Preprocessing time is database setup cost; throughput=661.71 MB/s
+NPIR,base,32,2^20,32 KB,84 KB,128 KB,0,45.82 s,N/A,437.69 s,N/A,N/A,NPIR,Table 1,16,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Preprocessing time is database setup cost; throughput=715.15 MB/s
+NPIR,base,1,2^19,2 KB,84 KB,8 KB,0,1.72 s,N/A,13.32 s,N/A,N/A,NPIR,Table 4,20,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Small record (2 KB) test; throughput=595.35 MB/s; preproc reused from Table 1 (1 GB)
+NPIR,base,8,2^22,2 KB,84 KB,8 KB,0,14.07 s,N/A,111.06 s,N/A,N/A,NPIR,Table 4,20,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Small record (2 KB) test; throughput=582.23 MB/s; preproc from Table 1 (8 GB)
+NPIR,base,1,2^13,128 KB,84 KB,512 KB,0,20.82 s,N/A,13.35 s,N/A,N/A,NPIR,Table 5,21,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Large record (128 KB) test; 2^13=8192 entries; throughput=49.18 MB/s
+NPIR,base,8,2^16,128 KB,84 KB,512 KB,0,29.23 s,N/A,106.51 s,N/A,N/A,NPIR,Table 5,21,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Large record (128 KB) test; 2^16=65536 entries; throughput=280.26 MB/s
+NPIR_b,batch,1,2^15,32 KB,2254 KB,4096 KB,0,191.24 s,N/A,13.32 s,N/A,N/A,NPIR,Table 3,20,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Batch variant with 32 simultaneous queries; batch_size=32
+NPIR_b,batch,8,2^18,32 KB,2286 KB,4096 KB,0,469.85 s,N/A,111.06 s,N/A,N/A,NPIR,Table 3,20,False,Intel Xeon Ice Lake Platinum 8369B @ 2.70 GHz,512 GB,Batch variant with 32 simultaneous queries; batch_size=32

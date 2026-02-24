@@ -1,0 +1,7 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_gb_s_per_core,update_time,amortized_update_cost,num_mutations,source,table_figure,page,approximated,cpu,ram,notes
+VIA,no-offline,1.0,,1 bit,473.1 KB,15.5 KB,0,0.442 s,2.26,1.06 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA without offline communication; server_time=online_comp; update_time=offline_comp (server preprocessing/rebuild cost); throughput=online
+VIA,no-offline,4.0,,1 bit,587.1 KB,15.5 KB,0,1.361 s,2.94,4.195 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA without offline communication
+VIA,no-offline,32.0,,1 bit,674.75 KB,15.5 KB,0,10.286 s,3.11,33.34 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA without offline communication
+VIA-C,with-offline,1.0,,1 bit,0.568 KB,1.439 KB,14.8 MB,0.83 s,1.2,2.09 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA-C with fixed 14.8 MB offline communication; offline_hint_size=14.8 MB fixed regardless of DB size; update_time=offline_comp
+VIA-C,with-offline,4.0,,1 bit,0.604 KB,1.439 KB,14.8 MB,2.777 s,1.44,7.786 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA-C with fixed 14.8 MB offline communication
+VIA-C,with-offline,32.0,,1 bit,0.659 KB,1.439 KB,14.8 MB,20.307 s,1.58,67.539 s,,,VIA,Table 1,18,False,AMD Ryzen 9 9950X,128 GB,VIA-C with fixed 14.8 MB offline communication

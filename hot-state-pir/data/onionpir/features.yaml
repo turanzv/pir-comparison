@@ -1,0 +1,95 @@
+# OnionPIR Construction Features
+# Source: "OnionPIR: Response Efficient Single-Server PIR" (2021-1081.pdf)
+
+scheme: OnionPIR
+full_name: "Response Efficient Single-Server PIR"
+authors: "Muhammad Haris Mughees, Hao Chen, Ling Ren"
+year: 2021
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "OnionPIR, Title and Abstract, p.1"
+
+  preprocessing:
+    query_independent: false
+    offline_communication: "none for stateless OnionPIR, Benes copy network setup for stateful OnionPIR"
+    preprocessing_required: false
+    preprocessing_type: "stateless variant requires no preprocessing; stateful variant has offline phase"
+    provenance: "OnionPIR, Section 1 and 5, p.1 and p.8"
+
+  cryptographic_assumptions:
+    - assumption: "BFV (Brakerski-Fan-Vercauteren) encryption"
+      provenance: "OnionPIR, Section 2.1, p.2"
+    - assumption: "RGSW (Ring GSW) encryption"
+      provenance: "OnionPIR, Section 2.1, p.2"
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "OnionPIR, Section 2, p.2"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    provenance: "OnionPIR, not discussed in paper"
+
+  database_model:
+    representation: "hypercube with d dimensions, size N1 = 128 for first dimension"
+    record_indexing: "multi-dimensional index (i, j1, ..., jd)"
+    provenance: "OnionPIR, Section 4 and Algorithm 3, p.5-7"
+
+  technique:
+    base_scheme: "Hierarchical PIR with BFV and RGSW encryption"
+    key_innovation: "External product operations and query compression to reduce response size"
+    description: "Uses RGSW ciphertexts for queries and BFV ciphertext-plaintext multiplication in first dimension, then external products for remaining dimensions"
+    provenance: "OnionPIR, Section 4, p.4-7"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    large_records_variant: "base OnionPIR handles various record sizes"
+    provenance: "OnionPIR, Section 1 and 6.3, p.1 and p.10"
+
+performance_characteristics:
+  response_size:
+    value: "4.2× smaller than insecure baseline, 2× smaller than SealPIR"
+    concrete: "128 KB for databases with up to 2^24 entries"
+    provenance: "OnionPIR, Abstract and Table 3, p.1 and p.11"
+
+  computation:
+    value: "similar to SealPIR"
+    concrete: "24.9s to 6,416.2s depending on database size"
+    provenance: "OnionPIR, Table 3, p.11"
+
+  request_size:
+    value: "64 KB for up to 4 million entries, twice as large as SealPIR for small databases"
+    provenance: "OnionPIR, Section 1 and 6.3, p.1 and p.10"
+
+  stateful_variant:
+    improvement: "1.8× to 22× reduction in computation over stateless OnionPIR"
+    response_reduction: "27× to 3,900× compared to original stateful PIR"
+    provenance: "OnionPIR, Abstract and Table 4, p.1 and p.11"
+
+update_support:
+  supported: false
+  update_type: "full-rebuild"
+  cost_model: "Database-dependent preprocessing must be re-run for any database change"
+  mutation_sensitivity:
+    type: "global"
+    description: "Any database mutation requires full preprocessing regeneration (for stateful variant)"
+    provenance: "OnionPIR, Section 5 and Section 8, p.8 and p.13 - discusses static database limitation"
+
+  client_rebuild_action: "none_or_discard_hints"
+  client_rebuild_description: "Stateless variant: no client action needed. Stateful variant: client must discard stale hints (1.5ck bytes) after rebuild."
+
+  client_state_requirements:
+    classification: "client-light"
+    hint_size: "0 bytes for stateless OnionPIR"
+    hint_size_stateful: "1.5ck bytes for stateful OnionPIR where c = subset size, k = subset count"
+    key_material: "ephemeral secret keys for query encryption"
+    preprocessing_output: "none for stateless; offline subset sums for stateful variant"
+    provenance: "OnionPIR, Section 5, p.8"
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "every database update"
+    rebuild_time: "not benchmarked in paper"
+    notes: "Stateful variant requires re-running offline phase (Private Stateful Information Retrieval setup)"

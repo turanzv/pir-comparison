@@ -1,0 +1,24 @@
+scheme,variant,db_size_gb,db_entry_size,preprocessing_model,prep_time,prep_time_unit,hint_size,client_recovery_time,client_recovery_time_unit,amortization_model,source,table_figure,notes
+YPIR,base,1,1-bit,silent (server-side),,,0,,,reusable-across-queries (db-independent),YPIR,Table 2,"prep_time not directly reported; prep_throughput = 39 MB/s/core"
+YPIR,base,8,1-bit,silent (server-side),,,0,,,reusable-across-queries (db-independent),YPIR,Table 2,"prep_time not directly reported; prep_throughput = 46 MB/s/core"
+YPIR,base,32,1-bit,silent (server-side),,,0,,,reusable-across-queries (db-independent),YPIR,Table 2,"prep_time not directly reported; prep_throughput = 48 MB/s/core"
+Respire,single-query,0.25,256B,client-side key upload + server-side database packing,,,3.9 MB,,,one-time (reusable across queries),Respire,Table 1,"Client uploads reusable public parameters (query key); offline_upload_size = 3.9 MB"
+Respire,single-query,1,256B,client-side key upload + server-side database packing,,,3.9 MB,,,one-time (reusable across queries),Respire,Table 1,"Client uploads reusable public parameters (query key); offline_upload_size = 3.9 MB"
+Respire,single-query,8,256B,client-side key upload + server-side database packing,,,3.9 MB,,,one-time (reusable across queries),Respire,Table 1,"Client uploads reusable public parameters (query key); offline_upload_size = 3.9 MB"
+WhisPIR,min-communication,1,not specified,N/A (stateless),N/A,,0,N/A,,N/A (fully stateless),WhisPIR,Figure 1 & 2,No preprocessing - fully stateless PIR
+WhisPIR,optimized,1,not specified,N/A (stateless),N/A,,0,N/A,,N/A (fully stateless),WhisPIR,Figure 1 & 2,No preprocessing - fully stateless PIR
+WhisPIR,optimized,32,not specified,N/A (stateless),N/A,,0,N/A,,N/A (fully stateless),WhisPIR,Figure 4,No preprocessing - fully stateless PIR
+HintlessPIR,single-thread,0.008,8B,server preprocessing (database-independent),3.11,s,0,4.78,ms,reusable-across-queries (db-independent),HintlessPIR,Table 1 & 2,Database-independent preprocessing; reusable rotation generation
+HintlessPIR,single-thread,0.262,256B,server preprocessing (database-independent),51.57,s,0,25.50,ms,reusable-across-queries (db-independent),HintlessPIR,Table 1 & 2,Database-independent preprocessing; reusable rotation generation
+HintlessPIR,single-thread,0.525,8B,server preprocessing (database-independent),93.58,s,0,36.66,ms,reusable-across-queries (db-independent),HintlessPIR,Table 1 & 2,Database-independent preprocessing; reusable rotation generation
+HintlessPIR,single-thread,1.073,1B,server preprocessing (database-independent),199.15,s,0,51.00,ms,reusable-across-queries (db-independent),HintlessPIR,Table 1 & 2,Database-independent preprocessing; reusable rotation generation
+HintlessPIR,single-thread,8.589,32KB,server preprocessing (database-independent),2128,s,0,52.32,ms,reusable-across-queries (db-independent),HintlessPIR,Table 1 & 2,Database-independent preprocessing; reusable rotation generation
+InsPIRe0,1-bit,1,1-bit,server-side preprocessing only,43,s,0,,,reusable-across-queries,InsPIRe,Table 2,Silent preprocessing - no offline communication
+InsPIRe,1-bit config-2,1,1-bit,server-side preprocessing only,66,s,0,,,reusable-across-queries,InsPIRe,Table 2,"Representative middle config; multiple configs available with varying prep_time (47s-103s for 1 GB)"
+InsPIRe,64B config-2,1,64B,server-side preprocessing only,65,s,0,,,reusable-across-queries,InsPIRe,Table 3,"Representative middle config; multiple configs available"
+InsPIRe,32KB config-2,1,32KB,server-side preprocessing only,99,s,0,,,reusable-across-queries,InsPIRe,Table 4,"Representative middle config; multiple configs available"
+InsPIRe,1-bit config-2,8,1-bit,server-side preprocessing only,522,s,0,,,reusable-across-queries,InsPIRe,Table 2,"Representative middle config; multiple configs available"
+InsPIRe,64B config-2,8,64B,server-side preprocessing only,516,s,0,,,reusable-across-queries,InsPIRe,Table 3,"Representative middle config; multiple configs available"
+InsPIRe,32KB config-2,8,32KB,server-side preprocessing only,787,s,0,,,reusable-across-queries,InsPIRe,Table 4,"Representative middle config; multiple configs available"
+InsPIRe(2),1-bit config-1,8,1-bit,server-side preprocessing only,495,s,0,,,reusable-across-queries,InsPIRe,Table 2,"Two-level packing variant; multiple configs available"
+InsPIRe(2),64B config-1,8,64B,server-side preprocessing only,491,s,0,,,reusable-across-queries,InsPIRe,Table 3,"Two-level packing variant; multiple configs available"

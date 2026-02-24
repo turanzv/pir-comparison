@@ -1,0 +1,93 @@
+# HintlessPIR Construction Features
+# Source: "Hintless Single-Server Private Information Retrieval" (2023-1733-2.pdf)
+
+scheme: HintlessPIR
+full_name: "Hintless Single-Server Private Information Retrieval"
+authors: "Baiyu Li, Daniele Micciancio, Mariana Raykova, Mark Schultz-Wu"
+affiliations: "Google, UCSD"
+year: 2023
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "HintlessPIR, Title and Abstract, p.1"
+
+  preprocessing:
+    silent: true
+    offline_communication: "none"
+    preprocessing_required: false
+    client_hint: "none (hintless)"
+    client_preprocessing: "none"
+    server_preprocessing: "database-independent, reusable across queries"
+    provenance: "HintlessPIR, Abstract, p.1 - 'clients do not need to do any preprocessing or store any database dependent information'"
+
+  cryptographic_assumptions:
+    - assumption: "RLWE (Ring Learning with Errors)"
+      provenance: "HintlessPIR, Abstract, p.1"
+    - assumption: "LWE (Learning with Errors) for LWEPIR component"
+      provenance: "HintlessPIR, Section 2, p.5"
+
+  batch_query_support:
+    single_client: true
+    cross_client: true
+    description: "Server preprocessing reusable across all clients and queries"
+    provenance: "HintlessPIR, Introduction, p.3"
+
+  database_model:
+    representation: "matrix form for homomorphic matrix-vector multiplication"
+    provenance: "HintlessPIR, Section 4, p.10"
+
+  technique:
+    base_scheme: "SimplePIR"
+    key_innovation: "Homomorphic encryption with composable preprocessing (outsources hint computation to server)"
+    novel_primitive: "LinPIR (matrix-vector multiplication protocol)"
+    description: "Eliminates client preprocessing from SimplePIR by outsourcing hint-related computation to server using RLWE with composable preprocessing"
+    provenance: "HintlessPIR, Abstract, p.1"
+
+  record_size_support:
+    small_records: true
+    large_records: true
+    tested_sizes: "1-byte, 8-byte, 256-byte, 32 KB"
+    provenance: "HintlessPIR, Table 1, p.28"
+
+  second_construction:
+    scheme: "TensorPIR"
+    description: "Reduces communication from square root to cubic root in database size"
+    technique: "RLWE encryption with preprocessing to outsource LWE decryption"
+    concrete_efficiency: "Less efficient than HintlessPIR for databases benchmarked"
+    provenance: "HintlessPIR, Abstract and Section 7.3, p.1 and p.30"
+
+performance_characteristics:
+  throughput:
+    value: "up to 6.37 GB/s for 8 GB database (single-threaded)"
+    multi_threaded: "up to 20.53 GB/s for 8 GB database (four-threaded)"
+    provenance: "HintlessPIR, Abstract and Table 2/3, p.1 and p.28-30"
+
+  throughput_comparison:
+    vs_simplepir: "slower (SimplePIR: ~10 GB/s single-threaded, ~40 GB/s multi-threaded)"
+    vs_spiral: "faster (Spiral: ~0.67 GB/s for 8 GB database)"
+    vs_tiptoe: "faster (Tiptoe: ~3.2 GB/s for 8 GB database)"
+    provenance: "HintlessPIR, Table 2 and 3, p.28-30"
+
+  communication:
+    vs_simplepir: "significantly lower (no hint download - HintlessPIR query+response ~1% of SimplePIR hint)"
+    vs_spiral: "better for first 3-5 queries, then Spiral amortizes"
+    vs_tiptoe: "lower (HintlessPIR query is ~1.5% of Tiptoe RLWE query)"
+    provenance: "HintlessPIR, Section 7.1 and 7.2, p.27-29"
+
+  client_recovery:
+    time_1gb: "51 ms"
+    time_8gb: "145 ms"
+    description: "Client decryption and answer derivation time"
+    provenance: "HintlessPIR, Section 7.1, p.28"
+
+  preprocessing:
+    server_preprocessing: "database-independent, one-time cost, reusable"
+    rotation_generation: "102 ms one-time cost (database size independent)"
+    provenance: "HintlessPIR, Section 7.1, p.28"
+
+  parallelization:
+    description: "Highly parallelizable - point-wise vector operations with simple memory access patterns"
+    four_core_speedup: "~3.2× for large databases (8 GB)"
+    gpu_potential: "Good candidate for GPU acceleration due to SIMD-friendly operations"
+    provenance: "HintlessPIR, Section 7.2 Parallelization, p.29"

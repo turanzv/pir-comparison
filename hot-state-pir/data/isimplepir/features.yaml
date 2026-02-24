@@ -1,0 +1,141 @@
+# iSimplePIR Construction Features
+# Source: "Incremental Single-Server PIR" (2026-030.pdf)
+# Authors: Pengfei Lu, Guangwu Xu, Zengpeng Li, Mei Wang, Haoyu Cui (Shandong University)
+#
+# IMPORTANT: iSimplePIR is NOT a standalone PIR scheme — it is an incremental preprocessing
+# extension for SimplePIR. Its online query performance inherits SimplePIR's protocol.
+# The new contribution is the incremental_update mechanism (see section below).
+
+scheme: iSimplePIR
+full_name: "Incremental Single-Server PIR"
+authors: "Pengfei Lu, Guangwu Xu, Zengpeng Li, Mei Wang, Haoyu Cui"
+year: 2026
+
+construction:
+  server_model:
+    value: "single-server"
+    provenance: "iSimplePIR, Title and Abstract, p.1"
+
+  preprocessing:
+    query_independent: false
+    offline_communication: "121 MB (inherited from SimplePIR for 1 GB DB) — NOT eliminated by iSimplePIR"
+    preprocessing_required: true
+    preprocessing_type: "client-side offline hint download (SimplePIR baseline) + server-side preprocessing; iSimplePIR makes hint UPDATE incremental (not the initial hint download)"
+    provenance: "iSimplePIR, Section 1 and Table 2, p.1,18 - inherits SimplePIR's hint requirement; iSimplePIR reduces per-update hint refresh cost"
+
+  cryptographic_assumptions:
+    - assumption: "LWE (Learning with Errors)"
+      provenance: "iSimplePIR, Section 2, p.4 - inherits SimplePIR's LWE assumption"
+
+  batch_query_support:
+    single_client: false
+    cross_client: false
+    provenance: "iSimplePIR, not discussed (inherits SimplePIR's query protocol)"
+
+  database_model:
+    representation: "Flat database of N entries; same as SimplePIR"
+    record_indexing: "single-bit entries (microbenchmarks); paper notes entry size has negligible impact under compact packing"
+    provenance: "iSimplePIR, Table 2 caption, p.18 - 'Each database entry is one bit'"
+
+  technique:
+    base_scheme: "SimplePIR"
+    key_innovation: "Entry-level incremental preprocessing — updates only the affected database portions instead of requiring full rebuild; first formal definition of single-server incremental PIR"
+    description: "iSimplePIR decomposes SimplePIR's preprocessing (hint generation) into entry-level granularity. When the database is updated (entries modified), only the affected hint segments are recomputed. Two granularities: entry-level (finest, preferred) and row-level. Two storage layouts: row-major and column-major."
+    provenance: "iSimplePIR, Abstract and Section 1, p.1"
+
+  record_size_support:
+    small_records: true
+    large_records: false
+    provenance: "iSimplePIR, Table 2 caption - entry size has negligible impact under compact packing; 1-bit entries used in benchmarks"
+
+performance_characteristics:
+  online_performance:
+    value: "~10 GB/s server throughput (inherited from SimplePIR)"
+    concrete: "10.3-10.6 GB/s at 1 GB DB (Table 2 row-level and entry-level variants)"
+    notes: "Online performance is SimplePIR's, not iSimplePIR's own contribution"
+    provenance: "iSimplePIR, Table 2, p.18 - Throughput (GB/s) column"
+
+  incremental_update_performance:
+    value: "0.77-1.77 s offline computation for 1% update of 1 GB DB (entry-level and row-level)"
+    concrete: "Entry-level row-major: 1.70 s offline comp, 1.26 MB offline comm; Entry-level col-major: 0.77 s offline comp, 28.50 MB offline comm"
+    notes: "Best case: entry-level col-major at 0.77 s offline computation (LOW tier)"
+    provenance: "iSimplePIR, Table 2, p.18"
+
+update_support:
+  supported: true
+  update_type: "incremental"
+  cost_model: "Entry-level incremental preprocessing — only updated database entries are reprocessed. Update cost scales with number of modified entries, not full database size. Initial SimplePIR hint (121 MB at 1 GB) must still be downloaded by client once."
+  mutation_sensitivity:
+    type: "entry-level"
+    description: "Each database entry can be updated independently. Entry-level granularity reprocesses only affected entries (finer than row-level). Row-major layout minimizes offline communication (1.26 MB); column-major minimizes offline computation (0.77 s)."
+    provenance: "iSimplePIR, Section 1 and Table 2, p.1,18"
+
+  client_rebuild_action: "incremental hint update — only updated portions re-downloaded"
+  client_rebuild_description: "Client holds SimplePIR's offline hint (121 MB for 1 GB DB). After incremental update, client re-downloads only the modified hint segments (1.26 MB for row-major 1% update of 1 GB). Full hint re-download (121 MB) only required for full database rebuild."
+
+  client_state_requirements:
+    classification: "offline-hint"
+    hint_size: "121 MB for 1 GB DB (inherited from SimplePIR; scales linearly with DB size)"
+    key_material: "SimplePIR offline hint stored client-side (NOT eliminated by iSimplePIR)"
+    preprocessing_output: "121 MB hint stored client-side (full initial download); incremental updates require only partial re-download"
+    provenance: "VIA, Table 1, p.18 - SimplePIR 'Off. Download' = 128 MB at 1 GB (VIA paper measurement); YPIR paper Table 2 shows 121 MB; iSimplePIR inherits whichever SimplePIR parameterization is used"
+    notes: "iSimplePIR is NOT client-light. It inherits SimplePIR's large offline hint requirement. This is a critical distinction from YPIR and VIA which are client-light."
+
+  full_rebuild_cost:
+    applicable: true
+    rebuild_frequency: "full rebuild required only for fresh database or complete database replacement"
+    rebuild_time: "~26 s for 1 GB DB (SimplePIR full rebuild, derived from SimplePIR preprocessing throughput of ~39 MB/s)"
+    provenance: "Derived from SimplePIR data (YPIR paper Table 2 shows SimplePIR prep throughput of 3.7 MB/s at 1 GB — note: different from YPIR's 39 MB/s; full rebuild cost is therefore much higher than YPIR's)"
+    notes: "SimplePIR preprocessing throughput per YPIR Table 2: 3.7 MB/s at 1 GB. Full rebuild: 1 GB / 3.7 MB/s ≈ 270 s for SimplePIR. iSimplePIR incremental is the primary mode — full rebuild is the fallback."
+
+incremental_update:
+  supported: true
+  mechanism: "entry-level incremental preprocessing"
+  granularity: "individual database entries (finer than row-level)"
+  applies_to_family:
+    - SimplePIR
+    - DoublePIR
+    - YPIR
+    - "APIR (Authenticated PIR)"
+    - VeriSimplePIR
+  provenance: "iSimplePIR, Abstract and Section 1, p.1 - 'applicable to DoublePIR, APIR, VeriSimplePIR, and YPIR'"
+
+  entry_level_row_major_1pct_1gb:
+    scenario: "1% row-major update, 1 GB database"
+    offline_computation_s: 1.70
+    offline_communication_mb: 1.26
+    online_communication_kb: 240
+    server_computation_ms: 94.62
+    throughput_gb_s: 10.6
+    source: "iSimplePIR, Table 2, p.18"
+
+  entry_level_col_major_1pct_1gb:
+    scenario: "1% column-major update, 1 GB database"
+    offline_computation_s: 0.77
+    offline_communication_mb: 28.50
+    online_communication_kb: 240
+    server_computation_ms: 95.63
+    throughput_gb_s: 10.5
+    source: "iSimplePIR, Table 2, p.18"
+
+  row_level_row_major_1pct_1gb:
+    scenario: "1% row-major update, 1 GB database (row-level granularity)"
+    offline_computation_s: 1.77
+    offline_communication_mb: 1.26
+    online_communication_kb: 241
+    server_computation_ms: 95.73
+    throughput_gb_s: 10.4
+    source: "iSimplePIR, Table 2, p.18"
+
+  row_level_col_major_1pct_1gb:
+    scenario: "1% column-major update, 1 GB database (row-level granularity)"
+    offline_computation_s: 172.45
+    offline_communication_mb: 120.75
+    source: "iSimplePIR, Table 2, p.18"
+    notes: "Row-level col-major is the worst case — 172 s offline computation and 120 MB communication for 1% update"
+
+  preferred_variant:
+    name: "entry-level-row"
+    reason: "Minimal offline communication (1.26 MB) with reasonable offline computation (1.70 s). Best for update-frequent scenarios where communication is the bottleneck."
+    vs_entry_level_col: "Entry-level col-major has faster computation (0.77 s) but 28.50 MB communication vs 1.26 MB — higher communication cost limits usefulness in bandwidth-constrained hot-state settings"
+    provenance: "iSimplePIR, Table 2 analysis, p.18"

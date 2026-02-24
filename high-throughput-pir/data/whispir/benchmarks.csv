@@ -1,0 +1,13 @@
+scheme,variant,db_size_gb,db_num_entries,db_entry_size,query_size,response_size,offline_hint_size,server_time,server_throughput_mb_s_per_core,source,table_figure,page,approximated,cpu,ram,notes
+WhisPIR,min-communication 1 GB,1,,,~600 KB,,0,~6 s,,WhisPIR,Figure 1 & 2,10,true,Intel i7 @ 2.5 GHz,32 GB,"log(p)=1; minimum communication point from Figure 2"
+WhisPIR,optimized 1 GB,1,,,~800 KB,,0,~0.7 s,,WhisPIR,Figure 1 & 2,10,true,Intel i7 @ 2.5 GHz,32 GB,"log(p)=8; 16 chunks; balanced communication-computation tradeoff"
+WhisPIR,low-latency 1 GB,1,,,~1000 KB,,0,<1 s,,WhisPIR,Figure 3,10,true,Intel i7 @ 2.5 GHz,32 GB,"Index split into 4 vectors (64 elements each); sub-second latency"
+WhisPIR,16 GB marked,16,,,,,0,~21 s,,WhisPIR,Figure 4,11,true,Intel i7 @ 2.5 GHz,32 GB,"Marked point (*) in Figure 4; sweet-spot tradeoff"
+WhisPIR,32 GB leftmost,32,,,,,0,~29 s,,WhisPIR,Figure 4,11,true,Intel i7 @ 2.5 GHz,32 GB,"Leftmost point in Figure 4; minimum communication; n=2^13"
+WhisPIR,32 GB optimized,32,,,,,0,~20 s,,WhisPIR,Figure 4 caption,11,false,Intel i7 @ 2.5 GHz,32 GB,"32 GB database; 1.6x communication vs marked 16 GB point"
+Spiral,stateless 1 GB,1,,32-byte,15800 KB,,,2.1 s,,WhisPIR,Figure 2 caption,10,false,Intel i7 @ 2.5 GHz,32 GB,"Spiral benchmark on same hardware; includes per-query + reusable state"
+SimplePIR,stateless 1 GB,1,,32-byte,126000 KB,,,0.125 s,,WhisPIR,Figure 2 caption,10,false,Intel i7 @ 2.5 GHz,32 GB,"SimplePIR benchmark on same hardware; includes digest + query"
+HintlessPIR,0.25 GB,0.25,,256-byte,,,0,,,WhisPIR,Figure 4,11,true,Intel Xeon @ 3.0 GHz,,"From LMRSW23 paper; plotted in Figure 4"
+HintlessPIR,0.5 GB,0.5,,8-byte,,,0,,,WhisPIR,Figure 4,11,true,Intel Xeon @ 3.0 GHz,,"From LMRSW23 paper; plotted in Figure 4"
+HintlessPIR,1 GB,1,,1-byte,,,0,,,WhisPIR,Figure 4,11,true,Intel Xeon @ 3.0 GHz,,"From LMRSW23 paper; WhisPIR outperforms in both communication and computation"
+HintlessPIR,8 GB,8,,32 KB,,,0,,,WhisPIR,Figure 4,11,true,Intel Xeon @ 3.0 GHz,,"From LMRSW23 paper; WhisPIR has lower communication but higher computation for large entries"
